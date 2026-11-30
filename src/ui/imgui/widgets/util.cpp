@@ -1,5 +1,6 @@
 #include "./util.h"
 #include "../../../resources/paths.h"
+#include "./copilot_console.h"
 
 extern CustomApiBindings* gameapi;
 extern ConsoleInterface consoleInterface;
@@ -59,6 +60,16 @@ void renderConsole(bool includePanel){
     ImVec2(1, 0),
     IM_COL32(255 * color.x, 255 * color.y, 255 * color.z, 255 * color.w)
   );
+
+  static bool showCopilot = false;
+  if (ImGui::Button(showCopilot ? "Show game console" : "Show Copilot")) {
+    showCopilot = !showCopilot;
+  }
+  if (showCopilot) {
+    renderCopilotConsole();
+    if (includePanel) ImGui::End();
+    return;
+  }
 
   auto& source = showConsoleLog ? logHistory : commandHistory;
 
