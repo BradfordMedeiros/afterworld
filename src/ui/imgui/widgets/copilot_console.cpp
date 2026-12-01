@@ -4,7 +4,7 @@
 #include "../../../../../ModEngine/src/cscript/cscript_binding.h"
 #include "../../../../../ModEngine/src/cvm/engine_api_bindings.h"
 #include "../../../../../ModEngine/src/cvm/tinycc_compiler.h"
-#include "../../../../../ModEngine/src/scripting/script_runtime.h"
+#include "../../../../../ModEngine/src/cvm/scripting/script_runtime.h"
 
 #include <imgui.h>
 #include <rapidjson/document.h>
