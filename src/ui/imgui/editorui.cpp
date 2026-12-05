@@ -1,6 +1,7 @@
 #include "./editorui.h"
 #include "../../resources/paths.h"
 #include "../../gamecontrol/gametypes.h"
+#include "./copilot/copilot_console.h"
 
 extern CustomApiBindings* gameapi;
 extern GameTypes gametypeSystem;
@@ -158,6 +159,7 @@ void renderBackground(const char* name, glm::vec4 tint = glm::vec4(1.f, 1.f, 1.f
 void renderMoreUi(){
   std::vector<std::string> windowOrdering {};
 
+  updateLLMConsole();
   drawFade();
 
   if (uiSettings.showFpsHud && gametypeSystem.name == "fps"){

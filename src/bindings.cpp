@@ -968,7 +968,7 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     removeAllMovementCores();  // is this pointless?
   };
 
-  binding.onFrame = [](int32_t id, void* data) -> void { 
+  binding.onFrame = [](int32_t id, void* data) -> void {
     auto& routeHistory = mainRouterHistory;
     if (routeHistory.routeChangedForceReload.has_value()){
       auto forceReload = routeHistory.routeChangedForceReload.value();
