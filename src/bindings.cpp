@@ -1,6 +1,5 @@
 #include "./bindings.h"
 #include "./resources/paths.h"
-#include "./ui/imgui/widgets/copilot_console.h"
 
 CustomApiBindings* gameapi = NULL;
 
@@ -970,7 +969,6 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
   };
 
   binding.onFrame = [](int32_t id, void* data) -> void {
-    updateCopilotConsole();
     auto& routeHistory = mainRouterHistory;
     if (routeHistory.routeChangedForceReload.has_value()){
       auto forceReload = routeHistory.routeChangedForceReload.value();
