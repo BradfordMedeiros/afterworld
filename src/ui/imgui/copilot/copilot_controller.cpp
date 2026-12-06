@@ -1,9 +1,9 @@
 #include "copilot_controller.h"
 
 #include "../../../../../ModEngine/src/cscript/cscript_binding.h"
-#include "../../../../../ModEngine/src/cvm/engine_api_bindings.h"
 #include "../../../../../ModEngine/src/cvm/tinycc_compiler.h"
 #include "../../../../../ModEngine/src/cvm/script_runtime.h"
+#include "../../../../../ModEngine/src/cvm/script_start.h"
 #include "../../../../../ModEngine/src/package.h"
 
 #include <rapidjson/document.h>
@@ -686,6 +686,8 @@ bool promptCopilot(CopilotController& copilot, const std::string& prompt) {
     sendCopilotJson(copilot, serialize(request));
     return true;
 }
+
+
 void updateCopilot(CopilotController& copilot) {
     const auto processRead = readCopilotProcess(copilot.process);
     for (const auto& message : processRead.messages) {
@@ -709,12 +711,7 @@ void updateCopilot(CopilotController& copilot) {
         appendCopilotTranscript(copilot, "\n[Script runtime is unavailable]\n");
       } else {
         try {
-          modengine::scripting::VmLimits limits;
-          limits.memoryBytes = 128 * 1024;
-          auto vm = std::make_shared<modengine::cvm::RiscvVm>();
-          modengine::cvm::init(*vm, std::move(*result.binary), std::cout, limits);
-          modengine::cvm::bindEngineApi(*vm, *gameapi);
-          const auto id = modengine::scripting::create(*gameapi->scriptRuntime, vm);
+          const auto id = modengine::cvm::startVm(result.binary.value());
           copilot.scripts.push_back(id);
           appendCopilotTranscript(copilot, "\n[Script started; ID " + std::to_string(id) + "]\n");
         } catch (const std::exception& error) {
@@ -777,6 +774,8 @@ std::optional<std::string> copilotScriptStatus(std::uint64_t id) {
 }
 
 static void gatherFacts() {
+  llmFacts.clear();
   setLLMFact("game-author", "brad medeiros");
+
 }
 

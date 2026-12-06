@@ -162,7 +162,8 @@ void renderMoreUi(){
   updateLLMConsole();
   drawFade();
 
-  if (uiSettings.showFpsHud && gametypeSystem.name == "fps"){
+  // Temporarily hide the FPS HUD while working in the engine editor.
+  if (uiSettings.showFpsHud && gametypeSystem.name == "fps" && false){
     auto widget = widgetByNameSymbol(getSymbol("Hud"));
     if (widget.has_value()){
       renderLayoutCenter("fps-hud-layout", *widget.value());
