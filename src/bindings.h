@@ -42,10 +42,13 @@
 #include "./scene_routing.h"
 #include "./interfaces.h"
 #include "./ui/imgui/editorui.h"
-
+#include "../../ModEngine/src/cvm/riscv_vm.h"
 
 std::vector<CScriptBinding> getUserBindings(CustomApiBindings& api);
 AdditionalResourceValidation getAdditionalPathsToValidate();
 void setupGameCompileFn(std::unordered_map<std::string, std::string>& args);
+std::optional<GameMode> getManagedSceneGameMode();
+
+AdditionalVmSysCalls getAdditionalVmSysCalls();
 
 #endif

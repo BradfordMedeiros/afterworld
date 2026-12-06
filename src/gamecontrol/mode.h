@@ -19,6 +19,7 @@ struct SimpleUiMode{};
 
 typedef std::variant<GameModeNone, GameModeFps, GameModeBall, GameModeVideo, GameModeBoot, SimpleUiMode> GameMode;
 
+std::string modeTypeString(GameMode& gameMode);
 void startMode(GameMode& gameMode, objid sceneId, std::optional<std::string> modeOption);
 void stopMode(GameMode& gameMode);
 bool isModeNone(GameMode& gameMode);

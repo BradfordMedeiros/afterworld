@@ -1,5 +1,6 @@
 #include "./bindings.h"
 #include "./resources/paths.h"
+#include "./vm_scripting.h"
 
 CustomApiBindings* gameapi = NULL;
 
@@ -236,6 +237,11 @@ std::optional<ActiveLevel> getActiveLevel(){
   return ActiveLevel {
     .name = sceneManagement.managedScene.value().activeLevel.value(),
   };
+}
+
+std::optional<GameMode> getManagedSceneGameMode(){
+  if (!sceneManagement.managedScene.has_value()) return std::nullopt;
+  return sceneManagement.managedScene.value().gameMode;
 }
 
 
@@ -1539,4 +1545,12 @@ AdditionalResourceValidation getAdditionalPathsToValidate(){
 void setupGameCompileFn(std::unordered_map<std::string, std::string>& args){
   auto ballgameCompile = getCompileMapForBallGame();
   setCompileFn(ballgameCompile);
+}
+
+
+AdditionalVmSysCalls getAdditionalVmSysCalls(){
+  return AdditionalVmSysCalls {
+    .header = "../afterworld/data/cvm/afterworld.h",
+    .dispatchVmSyscalls = afterworldDispatchVmSyscalls,
+  };
 }
