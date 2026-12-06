@@ -694,6 +694,15 @@ std::vector<RawLevelData> getRawLevelData(){
   return levelData;
 }
 
+std::vector<std::string> allLevelNames(){
+  std::vector<std::string> levelNames;
+  static auto rawLevels = getRawLevelData();
+  for (auto& level : rawLevels){
+    levelNames.push_back(level.name);
+  }
+  return levelNames;
+}
+
 std::optional<RawLevelData> levelByShortcutName(std::string shortcut){
   static auto rawLevels = getRawLevelData();
   for (auto& rawLevel : rawLevels){

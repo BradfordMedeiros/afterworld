@@ -48,6 +48,7 @@ std::vector<CScriptBinding> getUserBindings(CustomApiBindings& api);
 AdditionalResourceValidation getAdditionalPathsToValidate();
 void setupGameCompileFn(std::unordered_map<std::string, std::string>& args);
 std::optional<GameMode> getManagedSceneGameMode();
+void goToLevel(std::string levelShortName);
 
 AdditionalVmSysCalls getAdditionalVmSysCalls();
 

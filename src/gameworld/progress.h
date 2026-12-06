@@ -118,7 +118,7 @@ struct RawLevelData {
 };
 std::vector<RawLevelData> getRawLevelData();
 std::optional<RawLevelData> levelByShortcutName(std::string shortcut);
-
+std::vector<std::string> allLevelNames();
 
 struct UpdateLevel {
   std::optional<std::string> skybox;

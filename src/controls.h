@@ -26,6 +26,7 @@ bool isToggleThirdPersonKey(int button);
 bool isReloadKey(int button);
 
 void handleHotkey(int key, int action);
+void maybeChangeGunUpdateUi(const char* gun);
 
 //////////////////////
 struct RemappedKey {

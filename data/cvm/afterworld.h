@@ -1,0 +1,72 @@
+#ifndef AFTERWORLD_CVM_GUEST_API_H
+#define AFTERWORLD_CVM_GUEST_API_H
+
+#include "modengine.h"
+
+static int game_currentGameMode(char *mod_buffer, unsigned long mod_capacity) {
+  unsigned long mod_args[6] = {0};
+  unsigned long mod_string_result[2] = {(unsigned long)mod_buffer, mod_capacity};
+  mod_args[5] = (unsigned long)mod_string_result;
+  unsigned long mod_word = mod_api_call(0x1000, mod_args);
+  return (mod_word & 1) ? (int)(mod_word >> 1) : -1;
+}
+
+static int game_getDefaultPlayerIndex(void) {
+  unsigned long mod_args[6] = {0};
+  return (int)(unsigned int)mod_api_call(0x1001, mod_args);
+}
+
+void testOptional(mod_optional_int *mod_result, int index, int* out){
+  *out = 16;
+  mod_result->present = 1;
+  mod_result->value = 16;
+}
+
+static void game_getEntityForPlayerIndex(mod_optional_int *mod_result, int playerIndex) {
+  unsigned long mod_args[6] = {(unsigned long)(unsigned int)playerIndex};
+  unsigned long mod_word = mod_api_call(0x1002, mod_args);
+  modprint("vm: playerIndex: entity: modword %d", (int)mod_word);
+  mod_result->present = (int)(mod_word & 1);
+  mod_result->value = (int)(unsigned int)(mod_word >> 1);
+}
+
+static void game_setTempCamera(mod_optional_int camera, int playerIndex) {
+  unsigned long mod_args[6] = {
+      (unsigned long)(unsigned int)camera.present,
+      (unsigned long)(unsigned int)(camera.present == 1 ? camera.value : 0),
+      (unsigned long)(unsigned int)playerIndex};
+  (void)mod_api_call(0x1003, mod_args);
+}
+
+static int game_getEntityPositionByPlayerIndex(mod_vec3 *mod_result, int playerIndex) {
+  unsigned long mod_args[6] = {(unsigned long)(unsigned int)playerIndex};
+  mod_args[5] = (unsigned long)mod_result;
+  unsigned long mod_word = mod_api_call(0x1004, mod_args);
+  return (int)(mod_word & 1);
+}
+
+static void game_applyImpulseAffectMovement(int id, const mod_vec3 *impulse) {
+  unsigned long mod_args[6] = {(unsigned long)(unsigned int)id, (unsigned long)impulse};
+  (void)mod_api_call(0x1005, mod_args);
+}
+
+static void game_changeGun(const char *gun) {
+  unsigned long mod_args[6] = {(unsigned long)gun};
+  (void)mod_api_call(0x1006, mod_args);
+}
+
+// Writes newline-separated level names and returns the required buffer length, or -1.
+static int game_allLevelNames(char *mod_buffer, unsigned long mod_capacity) {
+  unsigned long mod_args[6] = {0};
+  unsigned long mod_string_result[2] = {(unsigned long)mod_buffer, mod_capacity};
+  mod_args[5] = (unsigned long)mod_string_result;
+  unsigned long mod_word = mod_api_call(0x1007, mod_args);
+  return (mod_word & 1) ? (int)(mod_word >> 1) : -1;
+}
+
+static void game_goToLevel(const char *levelShortName) {
+  unsigned long mod_args[6] = {(unsigned long)levelShortName};
+  (void)mod_api_call(0x1008, mod_args);
+}
+
+#endif
