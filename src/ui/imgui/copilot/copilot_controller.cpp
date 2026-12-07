@@ -446,6 +446,39 @@ void setLLMFact(const std::string& name, const std::string& value) {
   llmFacts[name] = value;
 }
 
+bool hasCopilot() {
+  posix_spawn_file_actions_t actions;
+  if (posix_spawn_file_actions_init(&actions) != 0) {
+    return false;
+  }
+
+  const int nullOutput = open("/dev/null", O_WRONLY | O_CLOEXEC);
+  if (nullOutput < 0) {
+    posix_spawn_file_actions_destroy(&actions);
+    return false;
+  }
+  posix_spawn_file_actions_adddup2(&actions, nullOutput, STDOUT_FILENO);
+  posix_spawn_file_actions_adddup2(&actions, nullOutput, STDERR_FILENO);
+  posix_spawn_file_actions_addclose(&actions, nullOutput);
+
+  char* argv[] = {const_cast<char*>("copilot"), const_cast<char*>("--version"), nullptr};
+  pid_t pid = -1;
+  const int result = posix_spawnp(&pid, "copilot", &actions, nullptr, argv, environ);
+  posix_spawn_file_actions_destroy(&actions);
+  close(nullOutput);
+  if (result != 0) {
+    return false;
+  }
+
+  int status = 0;
+  while (waitpid(pid, &status, 0) < 0) {
+    if (errno != EINTR) {
+      return false;
+    }
+  }
+  return WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
 namespace {
 
 bool startCopilotProcess(CopilotProcess& process, const std::string& executable, std::string& error) {

@@ -11,9 +11,14 @@ CopilotController copilot;
 
 void renderCopilotController(CopilotController& copilot) {
     if (!copilot.started) {
+      static bool copilotAvailable = hasCopilot();
+      ImGui::BeginDisabled(!copilotAvailable);
       if (ImGui::Button("Start Copilot")) {
         startCopilot(copilot);
       }
+      ImGui::EndDisabled();
+      ImGui::SameLine();
+      ImGui::TextUnformatted(copilotAvailable ? copilot.status.c_str() : "Copilot not installed");
     }else {
       if (ImGui::Button("Disconnect Copilot")) {
         stopCopilot(copilot);
@@ -25,8 +30,10 @@ void renderCopilotController(CopilotController& copilot) {
         }
       }
     }
-    ImGui::SameLine();
-    ImGui::TextUnformatted(copilot.status.c_str());
+    if (copilot.started) {
+      ImGui::SameLine();
+      ImGui::TextUnformatted(copilot.status.c_str());
+    }
     ImGui::TextWrapped("Copilot uses your CLI login and permissions; existing rules may automatically allow tools. Compilation and VM scripts are not a security sandbox.");
 
     ImGui::BeginChild("CopilotOutput", ImVec2(0, 220), true);

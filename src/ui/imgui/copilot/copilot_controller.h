@@ -61,6 +61,7 @@ struct CopilotController {
 };
 
 void setLLMFact(const std::string& name, const std::string& value);
+bool hasCopilot();
 void startCopilot(CopilotController& copilot, const std::string& executable = "copilot");
 void stopCopilot(CopilotController& copilot);
 bool promptCopilot(CopilotController& copilot, const std::string& prompt);
