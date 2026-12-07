@@ -6,6 +6,13 @@ release: afterworld_release
 afterworld:
 	@(cd ../ModEngine && make modengine additional_src=../../afterworld/src)
 
+afterworld_ninja:
+	@(cd ../ModEngine && cmake -B build-ninja -S . -G Ninja -DCMAKE_BUILD_TYPE=Debug -DADDITIONAL_SRC=../../afterworld/src)
+	@(cd ../ModEngine && cmake --build build-ninja)
+
+ninja_report:
+	@(cd ../ModEngine && make ninja-report)
+
 afterworld_release: 
 	@(cd ../ModEngine && make modengine_release additional_src=../../afterworld/src)
 
