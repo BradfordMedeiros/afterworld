@@ -3,6 +3,8 @@
 #include "./bindings.h"
 #include "./controls.h"
 #include "./interaction/gizmo.h"
+#include "./resources/sound.h"
+#include "../../ModEngine/src/common/symbols.h"
 
 #include <stdexcept>
 
@@ -68,6 +70,15 @@ std::uint64_t afterworldDispatchVmSyscalls(
   case 0x1009:
     return modengine::cvm::detail::writeResult(
         guest, getGlobalState().control.lookAtId, arguments[5]);
+  case 0x100a: {
+    auto name = modengine::cvm::detail::readString(guest, arguments[0]);
+    std::optional<glm::vec3> position;
+    if (arguments[1]){
+      position = modengine::cvm::detail::readVec3(guest, arguments[1]);
+    }
+    playMixedSound(getSymbol(name), position);
+    return 0;
+  }
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");
   }
