@@ -45,7 +45,7 @@ struct ThirdPersonWeapon {
 void ensureGunInstance(GunInstance& _gunInstance, objid parentId, bool createGunModel, bool showThirdPersonGun, std::function<objid(objid)> getWeaponParentId, ThirdPersonWeapon thirdPersonWeapon);
 void changeGunAnimate(GunInstance& _weaponValues, std::string gun);
 void removeGun(GunInstance& weaponValues);
-void updateThirdPersonGunBackMount(GunInstance& weaponValues, objid playerId);
+void updateThirdPersonGunBackMount(GunInstance& weaponValues, objid playerId, bool alignGrips);
 
 void deliverAmmo(objid inventory, std::string gunName, int ammo);
 

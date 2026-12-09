@@ -1283,7 +1283,7 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
         ControllableEntity& controllableEntity = controllableEntities.at(id);
         MovementEntity& movementEntity = movementEntities.movementEntities.at(id);
         if (weapons.idToWeapon.find(id) != weapons.idToWeapon.end()){
-          updateThirdPersonGunBackMount(getWeaponState(weapons, id).weaponValues, id);
+          updateThirdPersonGunBackMount(getWeaponState(weapons, id).weaponValues, id, movementEntity.managedCamera.thirdPersonMode && movementEntity.movementState.alive && !isPaused());
         }
 
         if (thirdPersonCamera.has_value()){

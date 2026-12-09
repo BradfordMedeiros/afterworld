@@ -60,6 +60,7 @@ std::vector<BoneShape> boneValues = {
 
 
 void createHitbox(objid playerModel){
+	return;
 	for (auto &value : boneValues){
 		auto headValue = findChildObjBySuffix(playerModel, value.bone.c_str());
 		if (headValue.has_value()){

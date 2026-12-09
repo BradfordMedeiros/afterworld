@@ -1,5 +1,6 @@
 #include "./weaponcore.h"
 #include <cmath>
+#include <glm/gtx/quaternion.hpp>
 
 extern CustomApiBindings* gameapi;
 extern bool disableAnimation;
@@ -22,7 +23,77 @@ std::optional<objid> findChildObjBySuffix(objid id, const char* objName);
 std::optional<objid> findBodyPart(objid entityId, const char* part);
 std::optional<bool> isEntityInShootingMode(objid id);
 
-void updateThirdPersonGunBackMount(GunInstance& weaponValues, objid playerId){
+glm::quat gripAlignmentRotation(glm::vec3 gripDirection, glm::vec3 targetDirection){
+  gripDirection = glm::normalize(gripDirection);
+  targetDirection = glm::normalize(targetDirection);
+
+  auto sourceUp = glm::vec3(0.f, 1.f, 0.f);
+  if (glm::abs(glm::dot(sourceUp, gripDirection)) > 0.99f){
+    sourceUp = glm::vec3(1.f, 0.f, 0.f);
+  }
+  auto sourceSide = glm::normalize(glm::cross(sourceUp, gripDirection));
+  sourceUp = glm::normalize(glm::cross(gripDirection, sourceSide));
+
+  auto targetUp = glm::vec3(0.f, 1.f, 0.f);
+  if (glm::abs(glm::dot(targetUp, targetDirection)) > 0.99f){
+    targetUp = glm::vec3(1.f, 0.f, 0.f);
+  }
+  auto targetSide = glm::normalize(glm::cross(targetUp, targetDirection));
+  targetUp = glm::normalize(glm::cross(targetDirection, targetSide));
+
+  glm::mat3 sourceBasis(1.f);
+  sourceBasis[0] = sourceSide;
+  sourceBasis[1] = sourceUp;
+  sourceBasis[2] = gripDirection;
+
+  glm::mat3 targetBasis(1.f);
+  targetBasis[0] = targetSide;
+  targetBasis[1] = targetUp;
+  targetBasis[2] = targetDirection;
+  return glm::normalize(glm::quat_cast(targetBasis * glm::transpose(sourceBasis)));
+}
+
+void alignThirdPersonGunToHands(objid gunId, objid playerId, objid rightHand, bool resetMount){
+  auto primaryGrip = findChildObjBySuffix(gunId, "grip_primary");
+  if (!primaryGrip.has_value()){
+    return;
+  }
+
+  auto gunPosition = gameapi -> getGameObjectPos(gunId, true, "alignThirdPersonGunToHands gun position");
+  auto gunRotation = gameapi -> getGameObjectRotation(gunId, true, "alignThirdPersonGunToHands gun rotation");
+  auto gunScale = gameapi -> getGameObjectScale(gunId, true);
+  auto handScale = gameapi -> getGameObjectScale(rightHand, true);
+  if (glm::abs(gunScale.x) < 0.00001f || glm::abs(gunScale.y) < 0.00001f || glm::abs(gunScale.z) < 0.00001f ||
+      glm::abs(handScale.x) < 0.00001f || glm::abs(handScale.y) < 0.00001f || glm::abs(handScale.z) < 0.00001f){
+    return;
+  }
+
+  auto inverseGunRotation = glm::inverse(gunRotation);
+  auto primaryPosition = gameapi -> getGameObjectPos(primaryGrip.value(), true, "alignThirdPersonGunToHands primary grip");
+  auto primaryLocal = (inverseGunRotation * (primaryPosition - gunPosition)) / gunScale;
+  auto localGunRotation = resetMount ? glm::identity<glm::quat>() : gameapi -> getGameObjectRotation(gunId, false, "alignThirdPersonGunToHands local rotation");
+
+  auto supportGrip = findChildObjBySuffix(gunId, "grip_support");
+  auto leftHand = findBodyPart(playerId, "LeftHand");
+  if (supportGrip.has_value() && leftHand.has_value()){
+    auto supportPosition = gameapi -> getGameObjectPos(supportGrip.value(), true, "alignThirdPersonGunToHands support grip");
+    auto supportLocal = (inverseGunRotation * (supportPosition - gunPosition)) / gunScale;
+    auto handPosition = gameapi -> getGameObjectPos(rightHand, true, "alignThirdPersonGunToHands right hand");
+    auto handRotation = gameapi -> getGameObjectRotation(rightHand, true, "alignThirdPersonGunToHands right rotation");
+    auto leftPosition = gameapi -> getGameObjectPos(leftHand.value(), true, "alignThirdPersonGunToHands left hand");
+    auto gripDirection = gunScale * (supportLocal - primaryLocal);
+    auto handDirection = glm::inverse(handRotation) * (leftPosition - handPosition);
+    if (glm::dot(gripDirection, gripDirection) >= 0.0001f && glm::dot(handDirection, handDirection) >= 0.0001f){
+      localGunRotation = gripAlignmentRotation(gripDirection, handDirection);
+    }
+  }
+
+  auto localGunPosition = -(localGunRotation * (gunScale * primaryLocal)) / handScale;
+  gameapi -> setGameObjectRot(gunId, localGunRotation, false, Hint { .hint = "alignThirdPersonGunToHands rotation" });
+  gameapi -> setGameObjectPosition(gunId, localGunPosition, false, Hint { .hint = "alignThirdPersonGunToHands position" });
+}
+
+void updateThirdPersonGunBackMount(GunInstance& weaponValues, objid playerId, bool alignGrips){
   if (!weaponValues.thirdPersonGunId.has_value()){
     return;
   }
@@ -41,12 +112,17 @@ void updateThirdPersonGunBackMount(GunInstance& weaponValues, objid playerId){
     }
 
     auto currentParent = gameapi -> getParent(gunId);
-    if (!currentParent.has_value() || currentParent.value() != rightHand.value()){
+    bool reparent = !currentParent.has_value() || currentParent.value() != rightHand.value();
+    if (reparent){
       gameapi -> makeParent(gunId, rightHand.value());
     }
-    if (weaponValues.thirdPersonGunOnBack || !currentParent.has_value() || currentParent.value() != rightHand.value()){
+    bool resetMount = weaponValues.thirdPersonGunOnBack || reparent;
+    if (resetMount){
       gameapi -> setGameObjectPosition(gunId, glm::vec3(0.f, 0.f, -0.5f), false, Hint { .hint = "updateThirdPersonGunBackMount hand position" });
       gameapi -> setGameObjectRot(gunId, glm::identity<glm::quat>(), false, Hint { .hint = "updateThirdPersonGunBackMount hand rotation" });
+    }
+    if (alignGrips){
+      alignThirdPersonGunToHands(gunId, playerId, rightHand.value(), resetMount);
     }
     weaponValues.thirdPersonGunOnBack = false;
     return;
