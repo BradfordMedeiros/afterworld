@@ -48,6 +48,7 @@ void onTagsFrame();
 void handleOnAddedTags(int32_t idAdded);
 void handleOnAddedTagsInitial();
 void handleTagsOnObjectRemoved(int32_t idRemoved);
+std::optional<objid> vmScriptOwner(std::uint64_t scriptId);
 
 void setMenuBackground(std::string background);
 

@@ -16,12 +16,6 @@ static int game_getDefaultPlayerIndex(void) {
   return (int)(unsigned int)mod_api_call(0x1001, mod_args);
 }
 
-void testOptional(mod_optional_int *mod_result, int index, int* out){
-  *out = 16;
-  mod_result->present = 1;
-  mod_result->value = 16;
-}
-
 static void game_getEntityForPlayerIndex(mod_optional_int *mod_result, int playerIndex) {
   unsigned long mod_args[6] = {(unsigned long)(unsigned int)playerIndex};
   unsigned long mod_word = mod_api_call(0x1002, mod_args);
@@ -74,6 +68,19 @@ static void game_getLookAtId(mod_optional_int *mod_result) {
   unsigned long mod_word = mod_api_call(0x1009, mod_args);
   mod_result->present = (int)(mod_word & 1);
   mod_result->value = (int)(unsigned int)(mod_word >> 1);
+}
+
+static void game_getScriptOwner(mod_optional_int *mod_result) {
+  unsigned long mod_args[6] = {0};
+  unsigned long mod_word = mod_api_call(0x100b, mod_args);
+  mod_result->present = (int)(mod_word & 1);
+  mod_result->value = (int)(unsigned int)(mod_word >> 1);
+}
+
+// position may be null for non-positional audio.
+static void game_playMixedSound(const char *name, const mod_vec3 *position) {
+  unsigned long mod_args[6] = {(unsigned long)name, (unsigned long)position};
+  (void)mod_api_call(0x100a, mod_args);
 }
 
 #endif

@@ -4,6 +4,7 @@
 #include "./controls.h"
 #include "./interaction/gizmo.h"
 #include "./resources/sound.h"
+#include "./tags.h"
 #include "../../ModEngine/src/common/symbols.h"
 
 #include <stdexcept>
@@ -79,6 +80,8 @@ std::uint64_t afterworldDispatchVmSyscalls(
     playMixedSound(getSymbol(name), position);
     return 0;
   }
+  case 0x100b:
+    return modengine::cvm::detail::writeResult(guest, vmScriptOwner(guest.scriptId), arguments[5]);
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");
   }

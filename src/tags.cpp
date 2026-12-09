@@ -1,4 +1,7 @@
 #include "./tags.h"
+#include "../../ModEngine/src/package.h"
+
+#include <utility>
 
 glm::quat quatFromTrenchBroomAngles(float pitch, float yaw, float roll);
 
@@ -28,6 +31,17 @@ extern std::unordered_map<objid, ExplosionObj> explosionObjects;
 extern std::unordered_map<objid, Activatable> activateables;
 extern std::unordered_map<objid, Breakable> breakables;
 extern std::unordered_map<objid, Gem> gems;
+
+std::unordered_map<objid, std::uint64_t> objectVmScripts;
+
+std::optional<objid> vmScriptOwner(std::uint64_t scriptId){
+	for (const auto& [id, vmId] : objectVmScripts){
+		if (vmId == scriptId){
+			return id;
+		}
+	}
+	return std::nullopt;
+}
 
 
 void onActivationFrame(){
@@ -211,6 +225,34 @@ void rebootMachine(objid id){
 
 
 std::vector<TagUpdater> tagupdates = { 
+	TagUpdater {
+		.attribute = "vmscript",
+		.onAdd = [](int32_t id, AttributeValue attrValue) -> void {
+			if (objectVmScripts.find(id) != objectVmScripts.end()){
+				return;
+			}
+			auto path = std::get<std::string>(attrValue);
+			try {
+				auto binary = gameapi -> compileToBinary(readFileOrPackage(path));
+				if (binary.has_value()){
+					objectVmScripts[id] = gameapi -> startVmFromBinary(std::move(binary.value()));
+				}else{
+					std::cerr << "Failed to compile object VM script: " << path << std::endl;
+				}
+			} catch (const std::exception& error) {
+				std::cerr << "Failed to start object VM script " << path << ": " << error.what() << std::endl;
+			}
+		},
+		.onRemove = [](int32_t id) -> void {
+			auto found = objectVmScripts.find(id);
+			if (found != objectVmScripts.end()){
+				gameapi -> destroyScript(found->second);
+				objectVmScripts.erase(found);
+			}
+		},
+		.onFrame = std::nullopt,
+		.onMessage = std::nullopt,
+	},
 	TagUpdater {
 		.attribute = "scrollspeed",
 		.onAdd = [](int32_t id, AttributeValue attrValue) -> void {
