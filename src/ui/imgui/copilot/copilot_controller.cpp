@@ -1,9 +1,6 @@
 #include "copilot_controller.h"
 
 #include "../../../../../ModEngine/src/cscript/cscript_binding.h"
-#include "../../../../../ModEngine/src/cvm/tinycc_compiler.h"
-#include "../../../../../ModEngine/src/cvm/script_runtime.h"
-#include "../../../../../ModEngine/src/cvm/script_start.h"
 #include "../../../../../ModEngine/src/package.h"
 
 #include <rapidjson/document.h>
@@ -739,12 +736,10 @@ void updateCopilot(CopilotController& copilot) {
         result.error = error.what();
       }
       if (!result.binary) {
-        appendCopilotTranscript(copilot, "\n[Script compile failed: " + result.error + "]\n");
-      } else if (!gameapi || !gameapi->scriptRuntime) {
-        appendCopilotTranscript(copilot, "\n[Script runtime is unavailable]\n");
-      } else {
+        appendCopilotTranscript(copilot, "\n[Script compile failed: " + (result.error.empty() ? std::string("see engine log") : result.error) + "]\n");
+      }else {
         try {
-          const auto id = modengine::cvm::startVm(result.binary.value());
+          const auto id = gameapi->startVmFromBinary(std::move(result.binary.value()));
           copilot.scripts.push_back(id);
           appendCopilotTranscript(copilot, "\n[Script started; ID " + std::to_string(id) + "]\n");
         } catch (const std::exception& error) {
@@ -768,9 +763,9 @@ void approveCopilotScript(CopilotController& copilot) {
   copilot.proposedScript.reset();
   appendCopilotTranscript(copilot, "\n[Compiling approved script...]\n");
   try {
-    copilot.compiling = std::async(std::launch::async, [source = std::move(source)] {
+    copilot.compiling = std::async(std::launch::async, [source] {
       CopilotCompiledScript result;
-      result.binary = modengine::cvm::tinycc::compile(source, result.error);
+      result.binary = gameapi->compileToBinary(source);
       return result;
     });
   } catch (const std::exception& error) {
@@ -784,26 +779,12 @@ void rejectCopilotScript(CopilotController& copilot) {
 }
 
 void stopCopilotScript(CopilotController& copilot, std::uint64_t id) {
-  if (!gameapi || !gameapi->scriptRuntime) {
-    return;
-  }
-  modengine::scripting::destroy(*gameapi->scriptRuntime, id);
+  gameapi -> destroyScript(id);
   copilot.scripts.erase(std::remove(copilot.scripts.begin(), copilot.scripts.end(), id), copilot.scripts.end());
 }
 
 std::optional<std::string> copilotScriptStatus(std::uint64_t id) {
-  if (!gameapi || !gameapi->scriptRuntime) {
-    return std::nullopt;
-  }
-  const auto found = gameapi->scriptRuntime->scripts.find(id);
-  if (found == gameapi->scriptRuntime->scripts.end() || !found->second) {
-    return std::nullopt;
-  }
-  const auto& vm = *found->second;
-  if (vm.error) {
-    return "Fault: " + *vm.error;
-  }
-  return vm.isHalted ? "Finished" : "Running";
+  return gameapi -> scriptStatus(id);
 }
 
 static void gatherFacts() {
