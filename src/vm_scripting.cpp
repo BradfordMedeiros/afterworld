@@ -65,6 +65,9 @@ std::uint64_t afterworldDispatchVmSyscalls(
   case 0x1008:
     goToLevel(modengine::cvm::detail::readString(guest, arguments[0]));
     return 0;
+  case 0x1009:
+    return modengine::cvm::detail::writeResult(
+        guest, getGlobalState().control.lookAtId, arguments[5]);
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");
   }

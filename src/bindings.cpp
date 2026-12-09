@@ -1,6 +1,7 @@
 #include "./bindings.h"
 #include "./resources/paths.h"
 #include "./vm_scripting.h"
+#include "../../ModEngine/src/package.h"
 
 CustomApiBindings* gameapi = NULL;
 
@@ -66,6 +67,7 @@ struct ManagedScene {
   std::optional<std::string> activeLevel;
   GameMode gameMode = GameModeNone{};
   std::optional<std::string> modeOption;
+  std::optional<std::uint64_t> scriptId;
 };
 struct SceneManagement {
   std::optional<ManagedScene> managedScene;
@@ -81,6 +83,7 @@ struct SceneRouteLoadState {
   std::optional<ScenarioOptions> scenarioOptions;
   std::optional<GameMode> gameMode;
   std::optional<std::string> modeOption;
+  std::optional<std::string> scriptPath;
 };
 
 SceneManagement sceneManagement;
@@ -470,6 +473,23 @@ void loadSceneRoute(SceneManagement& sceneManagement, SceneRouteLoadState& route
   sceneManagement.changedLevelFrame = gameapi -> currentFrame();
   modlog("router scene route load", sceneManagement.managedScene.value().path);
   startMode(true);
+  if (route.scriptPath.has_value()){
+    const auto& path = route.scriptPath.value();
+    try {
+      if (!fileExistsFromPackage(path)){
+        std::cerr << "Level script not found: " << path << std::endl;
+      }else{
+        auto binary = gameapi -> compileToBinary(readFileOrPackage(path));
+        if (binary.has_value()){
+          sceneManagement.managedScene->scriptId = gameapi -> startVmFromBinary(std::move(binary.value()));
+        }else{
+          std::cerr << "Failed to compile level script: " << path << std::endl;
+        }
+      }
+    } catch (const std::exception& error) {
+      std::cerr << "Failed to start level script " << path << ": " << error.what() << std::endl;
+    }
+  }
 }
 
 void onSceneRouteChange(SceneManagement& sceneManagement, std::string& currentPath, bool forceLoad){
@@ -497,9 +517,12 @@ void onSceneRouteChange(SceneManagement& sceneManagement, std::string& currentPa
     modlog("router scene route load", route.sceneToLoad.value().sceneFile);
     route.gameMode = router.value() -> getGameMode(params);
     if (params.size() > 0){
-      auto level = levelByShortcutName(params.at(0));
-      if (level.has_value()){
-        route.modeOption = level.value().modeOption;
+      for (const auto& level : getRawLevelData()){
+        if (level.shortcut == params.at(0)){
+          route.modeOption = level.modeOption;
+          route.scriptPath = level.scriptPath;
+          break;
+        }
       }
     }
   }
@@ -520,6 +543,9 @@ void onSceneRouteChange(SceneManagement& sceneManagement, std::string& currentPa
       return;
     }else{
       modlog("router scene route unload", sceneManagement.managedScene.value().path);
+      if (sceneManagement.managedScene->scriptId.has_value()){
+        gameapi -> destroyScript(sceneManagement.managedScene->scriptId.value());
+      }
       if (sceneManagement.managedScene.value().id.has_value()){
         stopMode(true);
         auto sceneFileName = gameapi -> listSceneFiles(sceneManagement.managedScene.value().id.value()).at(0);

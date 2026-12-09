@@ -69,4 +69,11 @@ static void game_goToLevel(const char *levelShortName) {
   (void)mod_api_call(0x1008, mod_args);
 }
 
+static void game_getLookAtId(mod_optional_int *mod_result) {
+  unsigned long mod_args[6] = {0};
+  unsigned long mod_word = mod_api_call(0x1009, mod_args);
+  mod_result->present = (int)(mod_word & 1);
+  mod_result->value = (int)(unsigned int)(mod_word >> 1);
+}
+
 #endif

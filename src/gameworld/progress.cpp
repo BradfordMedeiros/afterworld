@@ -1,7 +1,6 @@
 #include "./progress.h"
 #include "../resources/paths.h"
 
-
 extern CustomApiBindings* gameapi;
 extern std::vector<LevelProgress> levelProgresses;
 const char* PROGRESS_SAVE_FILE = "../afterworld/data/save/save.json";
@@ -597,6 +596,7 @@ std::vector<RawLevelData> getRawLevelData(){
     std::optional<std::string> secondaryBackgroundTexture;
     std::string mode("ball");
     std::optional<std::string> modeOption;
+    std::optional<std::string> scriptPath;
     std::optional<std::string> weather;
     glm::vec2 chromatic(0.f, 0.f);
 
@@ -647,6 +647,10 @@ std::vector<RawLevelData> getRawLevelData(){
           modeOption = *modeOptionPtr;
         }
       }
+      if (data.find("script") != data.end()){
+        auto scriptPtr = std::get_if<std::string>(&data.at("script"));
+        scriptPath = filePathData.dirPath + "/" + *scriptPtr;
+      }
       if (data.find("weather") != data.end()){
         auto weatherPtr = std::get_if<std::string>(&data.at("weather"));
         weather = *weatherPtr;   
@@ -664,6 +668,12 @@ std::vector<RawLevelData> getRawLevelData(){
 
     }
 
+    if (!scriptPath.has_value()){
+      auto defaultScriptPath = filePathData.dirPath + "/script.c";
+      if (fileExistsFromPackage(defaultScriptPath)){
+        scriptPath = defaultScriptPath;
+      }
+    }
 
     levelData.push_back(RawLevelData {
       .name = levelPathData.filename,
@@ -682,6 +692,7 @@ std::vector<RawLevelData> getRawLevelData(){
       .audioClipPath = "../gameresources/sound/rain.wav",
       .mode = mode,
       .modeOption = modeOption,
+      .scriptPath = scriptPath,
       .chromatic = chromatic,
       .additionalTokens = {},
 

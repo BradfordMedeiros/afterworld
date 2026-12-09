@@ -109,6 +109,7 @@ struct RawLevelData {
   std::string audioClipPath;
   std::string mode;
   std::optional<std::string> modeOption;
+  std::optional<std::string> scriptPath;
   glm::vec2 chromatic;
 
   std::vector<std::vector<std::string>> additionalTokens;
