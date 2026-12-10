@@ -118,11 +118,3 @@ int main(void) {
 
 
 
-int main(void){
-
-  mod_showDialog("hey you're starting this quest");
-
-  while(1){
-
-  }
-}
