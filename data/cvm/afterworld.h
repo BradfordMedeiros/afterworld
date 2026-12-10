@@ -183,4 +183,16 @@ static void game_preloadTexture(int sceneId, const char *objectName, const char 
   mod_makeObject(&placeholder, sceneId, objectName, attributes, 2);
 }
 
+float gameutil_sqrtf(float x){
+    if (x <= 0.0f){
+        return 0.0f;
+    }
+    float guess = x > 1.0f ? x : 1.0f;
+    for (int i = 0; i < 10; i++){
+        guess = (guess + x / guess) * 0.5f;
+    }
+    return guess;
+}
+
+
 #endif

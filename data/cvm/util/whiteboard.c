@@ -3,6 +3,29 @@
 static const char *whiteTexture = "./res/textures/white.png";
 static const char *gridTexture = "./res/textures/blacktop.jpg";
 
+static void makeTextureName(char *buffer, unsigned int capacity, int id) {
+  const char *prefix = "cvm-city-whiteboard-";
+  unsigned int length = 0;
+  while (prefix[length] != '\0' && length + 1 < capacity) {
+    buffer[length] = prefix[length];
+    ++length;
+  }
+
+  unsigned int value =
+      id < 0 ? (unsigned int)(-(id + 1)) + 1 : (unsigned int)id;
+  char digits[11];
+  unsigned int digitCount = 0;
+  do {
+    digits[digitCount++] = (char)('0' + (value % 10));
+    value /= 10;
+  } while (value > 0 && digitCount < sizeof(digits));
+
+  while (digitCount > 0 && length + 1 < capacity) {
+    buffer[length++] = digits[--digitCount];
+  }
+  buffer[length] = '\0';
+}
+
 static void drawRect(unsigned int target, float x, float y, float width,
                      float height, const char *texture) {
   const mod_texture_rect_options options = {
@@ -91,7 +114,8 @@ int main(void) {
     return 1;
   }
 
-  const char *textureName = "cvm-city-whiteboard";
+  char textureName[64];
+  makeTextureName(textureName, sizeof(textureName), board.value);
   const unsigned int textureId = game_createTexture(textureName, 1000, 1000);
 
   game_preloadTexture(sceneId, "cvm-whiteboard-white-source", whiteTexture);

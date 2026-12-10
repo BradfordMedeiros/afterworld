@@ -1,21 +1,12 @@
 #include <afterworld.h>
 
-float sqrtf(float x){
-    if (x <= 0.0f){
-        return 0.0f;
-    }
-    float guess = x > 1.0f ? x : 1.0f;
-    for (int i = 0; i < 10; i++){
-        guess = (guess + x / guess) * 0.5f;
-    }
-    return guess;
-}
+
 
 float calcDistance(mod_vec3* pos1, mod_vec3* pos2){
   modprint("script owner pos1: %f, %f, %f\n", pos1->x, pos1->y, pos1->z);
   modprint("script owner pos2: %f, %f, %f\n", pos2->x, pos2->y, pos2->z);
 
-  return sqrtf(
+  return gameutil_sqrtf(
     ((pos1->x - pos2->x) * (pos1->x - pos2->x)) + 
     ((pos1->y - pos2->y) * (pos1->y - pos2->y)) + 
     ((pos1->z - pos2->z) * (pos1->z - pos2->z))
