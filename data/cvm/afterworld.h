@@ -3,6 +3,26 @@
 
 #include "modengine.h"
 
+typedef struct {
+  int present;
+  int objectId;
+  float u;
+  float v;
+} mod_texture_hit;
+
+typedef struct {
+  const char *texture;
+  float opacity;
+} mod_texture_rect_options;
+
+static unsigned long mod_floatBits(float value) {
+  union {
+    float value;
+    unsigned int bits;
+  } converted = { value };
+  return (unsigned long)converted.bits;
+}
+
 static int game_currentGameMode(char *mod_buffer, unsigned long mod_capacity) {
   unsigned long mod_args[6] = {0};
   unsigned long mod_string_result[2] = {(unsigned long)mod_buffer, mod_capacity};
@@ -81,6 +101,49 @@ static void game_getScriptOwner(mod_optional_int *mod_result) {
 static void game_playMixedSound(const char *name, const mod_vec3 *position) {
   unsigned long mod_args[6] = {(unsigned long)name, (unsigned long)position};
   (void)mod_api_call(0x100a, mod_args);
+}
+
+static unsigned int game_createTexture(const char *name, unsigned int width,
+                                       unsigned int height) {
+  unsigned long mod_args[6] = {
+      (unsigned long)name,
+      (unsigned long)width,
+      (unsigned long)height,
+  };
+  return (unsigned int)mod_api_call(0x100c, mod_args);
+}
+
+static void game_drawTextureRect(unsigned int textureId, float centerX,
+                                 float centerY, float width, float height,
+                                 const char *texture) {
+  unsigned long mod_args[6] = {
+      (unsigned long)textureId,
+      mod_floatBits(centerX),
+      mod_floatBits(centerY),
+      mod_floatBits(width),
+      mod_floatBits(height),
+      (unsigned long)texture,
+  };
+  (void)mod_api_call(0x100d, mod_args);
+}
+
+static void game_drawTextureRectOpacity(
+    unsigned int textureId, float centerX, float centerY, float width,
+    float height, const mod_texture_rect_options *options) {
+  unsigned long mod_args[6] = {
+      (unsigned long)textureId,
+      mod_floatBits(centerX),
+      mod_floatBits(centerY),
+      mod_floatBits(width),
+      mod_floatBits(height),
+      (unsigned long)options,
+  };
+  (void)mod_api_call(0x100f, mod_args);
+}
+
+static void game_getLookAtTextureHit(mod_texture_hit *result) {
+  unsigned long mod_args[6] = {(unsigned long)result};
+  (void)mod_api_call(0x100e, mod_args);
 }
 
 #endif
