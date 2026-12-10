@@ -1,0 +1,747 @@
+// Game: Generic
+// Format: Standard
+// entity 0
+{
+"classname" "worldspawn"
+"_tb_def" "external:../gameresources/trenchbroom/ballgame.fgd"
+"skyboxcolor" "0.025 0.035 0.055"
+"ambient" "0.08 0.10 0.14"
+"skybox" "../gameresources/skybox/techno"
+"description" "Empty downtown rooftop apartment above a dark skyline."
+// brush 0
+{
+( -512 16 160 ) ( -512 17 160 ) ( -512 16 161 ) arcade/trench/trimsheet -208 192 0 1 1
+( 368 -1600 160 ) ( 368 -1600 161 ) ( 369 -1600 160 ) arcade/trench/trimsheet -464 192 0 1 1
+( 368 16 160 ) ( 369 16 160 ) ( 368 17 160 ) arcade/trench/trimsheet -464 208 0 1 1
+( 448 160 272 ) ( 448 161 272 ) ( 449 160 272 ) arcade/trench/trimsheet -464 208 0 1 1
+( 448 160 176 ) ( 449 160 176 ) ( 448 160 177 ) arcade/trench/trimsheet -464 192 0 1 1
+( 768 160 176 ) ( 768 160 177 ) ( 768 161 176 ) arcade/trench/trimsheet -208 192 0 1 1
+}
+// brush 1
+{
+( 256 -1088 384 ) ( 256 -1088 256 ) ( 256 160 384 ) arcade/trench/trimsheet -32 0 0 1 1
+( 704 -1088 384 ) ( 704 -1088 256 ) ( 256 -1088 384 ) arcade/trench/trimsheet -480 0 0 1 1
+( 704 160 256 ) ( 256 160 256 ) ( 704 -1088 256 ) arcade/trench/trimsheet -640 320 0 1 1
+( 256 160 384 ) ( 704 160 384 ) ( 256 -1088 384 ) arcade/trench/trimsheet -480 32 0 1 1
+( 256 160 384 ) ( 256 160 256 ) ( 704 160 384 ) arcade/trench/trimsheet -480 0 0 1 1
+( 704 160 384 ) ( 704 160 256 ) ( 704 -1088 384 ) arcade/trench/trimsheet -32 0 0 1 1
+}
+// brush 2
+{
+( 256 -1600 384 ) ( 256 -1600 256 ) ( 256 -1280 384 ) arcade/trench/trimsheet 192 0 0 1 1
+( 704 -1600 384 ) ( 704 -1600 256 ) ( 256 -1600 384 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1280 256 ) ( 256 -1280 256 ) ( 704 -1600 256 ) arcade/trench/trimsheet -640 320 0 1 1
+( 256 -1280 384 ) ( 704 -1280 384 ) ( 256 -1600 384 ) arcade/trench/trimsheet 0 -192 0 1 1
+( 256 -1280 384 ) ( 256 -1280 256 ) ( 704 -1280 384 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1280 384 ) ( 704 -1280 256 ) ( 704 -1600 384 ) arcade/trench/trimsheet 192 0 0 1 1
+}
+// brush 3
+{
+( 256 -1280 -128 ) ( 256 -1280 128 ) ( 256 -1600 -128 ) arcade/trench/trimsheet 192 0 0 1 1
+( 256 -1600 -128 ) ( 256 -1600 128 ) ( 704 -1600 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1600 -128 ) ( 704 -1600 -128 ) ( 256 -1280 -128 ) arcade/trench/trimsheet 0 -192 0 1 1
+( 256 -1600 128 ) ( 256 -1280 128 ) ( 704 -1600 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 704 -1280 -128 ) ( 704 -1280 128 ) ( 256 -1280 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1600 -128 ) ( 704 -1600 128 ) ( 704 -1280 -128 ) arcade/trench/trimsheet 192 0 0 1 1
+}
+// brush 4
+{
+( -512 128 -64 ) ( -512 129 -64 ) ( -512 128 -63 ) arcade/trench/trimsheet -192 0 0 1 1
+( -256 128 -64 ) ( -256 128 -63 ) ( -255 128 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( -256 128 -64 ) ( -255 128 -64 ) ( -256 129 -64 ) arcade/trench/trimsheet 0 192 0 1 1
+( 256 384 384 ) ( 256 385 384 ) ( 257 384 384 ) arcade/trench/trimsheet 0 192 0 1 1
+( 256 384 0 ) ( 257 384 0 ) ( 256 384 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 384 0 ) ( 256 384 1 ) ( 256 385 0 ) arcade/trench/trimsheet -192 0 0 1 1
+}
+// brush 5
+{
+( -832 -1024 -128 ) ( -832 -1023 -128 ) ( -832 -1024 -127 ) arcade/trench/trimsheet 0 0 0 1 1
+( -640 -1664 -128 ) ( -640 -1664 -127 ) ( -639 -1664 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( -640 -1024 -128 ) ( -639 -1024 -128 ) ( -640 -1023 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( -512 192 384 ) ( -512 193 384 ) ( -511 192 384 ) arcade/trench/trimsheet 0 0 0 1 1
+( -512 192 -64 ) ( -511 192 -64 ) ( -512 192 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( -512 192 -64 ) ( -512 192 -63 ) ( -512 193 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 6
+{
+( -768 -1792 -128 ) ( -768 -1791 -128 ) ( -768 -1792 -127 ) arcade/trench/trimsheet 0 0 0 1 1
+( -448 -1792 -128 ) ( -448 -1792 -127 ) ( -447 -1792 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( -448 -1792 -128 ) ( -447 -1792 -128 ) ( -448 -1791 -128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1600 384 ) ( 320 -1599 384 ) ( 321 -1600 384 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1600 -64 ) ( 321 -1600 -64 ) ( 320 -1600 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1600 -64 ) ( 704 -1600 -63 ) ( 704 -1599 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 7
+{
+( 768 -960 -128 ) ( 768 -959 -128 ) ( 768 -960 -127 ) arcade/trench/trimsheet -96 0 0 1 1
+( 768 -1792 -128 ) ( 768 -1792 -127 ) ( 769 -1792 -128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 768 -960 -128 ) ( 769 -960 -128 ) ( 768 -959 -128 ) arcade/trench/trimsheet -64 113 0 1 1
+( 1024 -320 -64 ) ( 1024 -319 -64 ) ( 1025 -320 -64 ) arcade/trench/trimsheet -64 113 0 1 1
+( 1024 -320 -64 ) ( 1025 -320 -64 ) ( 1024 -320 -63 ) arcade/trench/trimsheet -64 0 0 1 1
+( 1408 -320 -64 ) ( 1408 -320 -63 ) ( 1408 -319 -64 ) arcade/trench/trimsheet -96 0 0 1 1
+}
+// brush 8
+{
+( 704 -576 -64 ) ( 704 -575 -64 ) ( 704 -576 -63 ) arcade/trench/trimsheet -512 64 0 1 1
+( 704 -576 -64 ) ( 704 -576 -63 ) ( 705 -576 -64 ) arcade/trench/trimsheet 0 64 0 1 1
+( 704 -576 -64 ) ( 705 -576 -64 ) ( 704 -575 -64 ) arcade/trench/trimsheet 0 512 0 1 1
+( 1408 192 384 ) ( 1408 193 384 ) ( 1409 192 384 ) arcade/trench/trimsheet 0 512 0 1 1
+( 1408 192 0 ) ( 1409 192 0 ) ( 1408 192 1 ) arcade/trench/trimsheet 0 64 0 1 1
+( 1408 192 0 ) ( 1408 192 1 ) ( 1408 193 0 ) arcade/trench/trimsheet -512 64 0 1 1
+}
+// brush 9
+{
+( 1408 -1088 -64 ) ( 1408 -1087 -64 ) ( 1408 -1088 -63 ) arcade/trench/trimsheet -64 0 0 1 1
+( 1408 -1088 -64 ) ( 1408 -1088 -63 ) ( 1409 -1088 -64 ) arcade/trench/trimsheet -64 0 0 1 1
+( 1408 -1088 -64 ) ( 1409 -1088 -64 ) ( 1408 -1087 -64 ) arcade/trench/trimsheet -64 64 0 1 1
+( 1472 -576 384 ) ( 1472 -575 384 ) ( 1473 -576 384 ) arcade/trench/trimsheet -64 64 0 1 1
+( 1472 -576 0 ) ( 1473 -576 0 ) ( 1472 -576 1 ) arcade/trench/trimsheet -64 0 0 1 1
+( 1472 -576 0 ) ( 1472 -576 1 ) ( 1472 -575 0 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 10
+{
+( 256 128 128 ) ( 256 129 128 ) ( 256 128 129 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 128 128 ) ( 256 128 129 ) ( 257 128 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 128 128 ) ( 257 128 128 ) ( 256 129 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 192 256 ) ( 704 193 256 ) ( 705 192 256 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 192 192 ) ( 705 192 192 ) ( 704 192 193 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 192 192 ) ( 704 192 193 ) ( 704 193 192 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 11
+{
+( 256 -1280 64 ) ( 256 -1279 64 ) ( 256 -1280 65 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1280 64 ) ( 256 -1280 65 ) ( 257 -1280 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1280 64 ) ( 257 -1280 64 ) ( 256 -1279 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1088 128 ) ( 320 -1087 128 ) ( 321 -1088 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1088 128 ) ( 321 -1088 128 ) ( 320 -1088 129 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1088 128 ) ( 320 -1088 129 ) ( 320 -1087 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 12
+{
+( 256 -1280 -64 ) ( 256 -1279 -64 ) ( 256 -1280 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1280 -64 ) ( 256 -1280 -63 ) ( 257 -1280 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1280 -64 ) ( 257 -1280 -64 ) ( 256 -1279 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1216 64 ) ( 320 -1215 64 ) ( 321 -1216 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1216 0 ) ( 321 -1216 0 ) ( 320 -1216 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1216 0 ) ( 320 -1216 1 ) ( 320 -1215 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 13
+{
+( 256 -1152 -64 ) ( 256 -1151 -64 ) ( 256 -1152 -63 ) arcade/trench/trimsheet -128 0 0 1 1
+( 256 -1152 -64 ) ( 256 -1152 -63 ) ( 257 -1152 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1152 -64 ) ( 257 -1152 -64 ) ( 256 -1151 -64 ) arcade/trench/trimsheet 0 128 0 1 1
+( 320 -1088 64 ) ( 320 -1087 64 ) ( 321 -1088 64 ) arcade/trench/trimsheet 0 128 0 1 1
+( 320 -1088 0 ) ( 321 -1088 0 ) ( 320 -1088 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1088 0 ) ( 320 -1088 1 ) ( 320 -1087 0 ) arcade/trench/trimsheet -128 0 0 1 1
+}
+// brush 14
+{
+( 320 -1280 0 ) ( 320 -1279 0 ) ( 320 -1280 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1280 0 ) ( 320 -1280 1 ) ( 321 -1280 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -1280 0 ) ( 321 -1280 0 ) ( 320 -1279 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -1216 128 ) ( 448 -1215 128 ) ( 449 -1216 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -1088 64 ) ( 449 -1088 64 ) ( 448 -1088 65 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1216 64 ) ( 704 -1216 65 ) ( 704 -1215 64 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 15
+{
+( 640 -1280 -64 ) ( 640 -1279 -64 ) ( 640 -1280 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 640 -1280 -64 ) ( 640 -1280 -63 ) ( 641 -1280 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 640 -1280 -64 ) ( 641 -1280 -64 ) ( 640 -1279 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1088 0 ) ( 704 -1087 0 ) ( 705 -1088 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1088 0 ) ( 705 -1088 0 ) ( 704 -1088 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1088 0 ) ( 704 -1088 1 ) ( 704 -1087 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 16
+{
+( 384 -1088 128 ) ( 384 -1088 0 ) ( 384 -1024 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 576 -1088 128 ) ( 576 -1088 0 ) ( 384 -1088 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 384 -1024 0 ) ( 384 -1088 0 ) ( 576 -1024 0 ) arcade/trench/trimsheet 0 64 0 1 1
+( 384 -1088 128 ) ( 384 -1024 128 ) ( 576 -1088 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -1024 128 ) ( 384 -1024 0 ) ( 576 -1024 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -1024 128 ) ( 576 -1024 0 ) ( 576 -1088 128 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 17
+{
+( 384 -1024 -96 ) ( 384 -1024 -64 ) ( 384 -1088 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -1088 -96 ) ( 384 -1088 -64 ) ( 576 -1088 -96 ) arcade/trench/trimsheet -480 0 0 1 1
+( 576 -1088 -96 ) ( 576 -1024 -96 ) ( 384 -1088 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 576 -1088 -64 ) ( 384 -1088 -64 ) ( 576 -1024 -64 ) arcade/trench/trimsheet 0 64 0 1 1
+( 576 -1024 -96 ) ( 576 -1024 -64 ) ( 384 -1024 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -1088 -96 ) ( 576 -1088 -64 ) ( 576 -1024 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 18
+{
+( 448 -1024 128 ) ( 448 -1024 0 ) ( 448 -768 128 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -1024 128 ) ( 512 -1024 0 ) ( 448 -1024 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -768 0 ) ( 448 -1024 0 ) ( 512 -768 0 ) arcade/trench/trimsheet 0 256 0 1 1
+( 448 -1024 128 ) ( 448 -768 128 ) ( 512 -1024 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 448 -768 128 ) ( 448 -768 0 ) ( 512 -768 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 512 -768 128 ) ( 512 -768 0 ) ( 512 -1024 128 ) arcade/trench/trimsheet -256 0 0 1 1
+}
+// brush 19
+{
+( 448 -768 -96 ) ( 448 -768 -64 ) ( 448 -1024 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+( 448 -1024 -96 ) ( 448 -1024 -64 ) ( 512 -1024 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 512 -1024 -96 ) ( 512 -768 -96 ) ( 448 -1024 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 512 -1024 -64 ) ( 448 -1024 -64 ) ( 512 -768 -64 ) arcade/trench/trimsheet 0 256 0 1 1
+( 512 -768 -96 ) ( 512 -768 -64 ) ( 448 -768 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 512 -1024 -96 ) ( 512 -1024 -64 ) ( 512 -768 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+}
+// brush 20
+{
+( 128 -1088 -96 ) ( 128 160 -96 ) ( 128 -1088 128 ) arcade/trench/trimsheet -32 0 0 1 1
+( 128 -1088 128 ) ( 192 -1088 128 ) ( 128 -1088 -96 ) arcade/trench/trimsheet -352 0 0 1 1
+( 128 -1088 -96 ) ( 192 -1088 -96 ) ( 128 160 -96 ) arcade/trench/trimsheet -352 32 0 1 1
+( 128 160 128 ) ( 192 160 128 ) ( 128 -1088 128 ) arcade/trench/trimsheet -512 320 0 1 1
+( 128 160 -96 ) ( 192 160 -96 ) ( 128 160 128 ) arcade/trench/trimsheet -352 0 0 1 1
+( 192 160 128 ) ( 192 160 -96 ) ( 192 -1088 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 21
+{
+( 320 -1088 -96 ) ( 320 -960 -96 ) ( 320 -1088 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 384 -1088 -96 ) ( 320 -1088 -96 ) ( 384 -1088 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 384 -1088 -96 ) ( 384 -960 -96 ) ( 320 -1088 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 320 -1088 128 ) ( 320 -960 128 ) ( 384 -1088 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 -960 128 ) ( 320 -960 -96 ) ( 384 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -1088 128 ) ( 384 -960 128 ) ( 384 -1088 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 22
+{
+( 320 -960 128 ) ( 320 -960 0 ) ( 320 -896 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 384 -960 128 ) ( 384 -960 0 ) ( 320 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 320 -896 0 ) ( 320 -960 0 ) ( 384 -896 0 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 128 ) ( 384 -960 128 ) ( 320 -896 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 -896 128 ) ( 320 -896 0 ) ( 384 -896 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 128 ) ( 384 -896 0 ) ( 384 -960 128 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 23
+{
+( 320 -896 -96 ) ( 320 -896 -64 ) ( 320 -960 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -960 -96 ) ( 320 -960 -64 ) ( 384 -960 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 320 -896 -96 ) ( 320 -960 -96 ) ( 384 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 -960 -64 ) ( 320 -960 -64 ) ( 384 -896 -64 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 -96 ) ( 384 -896 -64 ) ( 320 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -960 -96 ) ( 384 -960 -64 ) ( 384 -896 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 24
+{
+( 512 -1024 -96 ) ( 512 -960 -96 ) ( 512 -1024 128 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -1024 128 ) ( 576 -1024 128 ) ( 512 -1024 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -1024 -96 ) ( 576 -960 -96 ) ( 512 -1024 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 512 -1024 128 ) ( 512 -960 128 ) ( 576 -1024 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 512 -960 128 ) ( 512 -960 -96 ) ( 576 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -1024 128 ) ( 576 -960 128 ) ( 576 -1024 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 25
+{
+( 512 -960 128 ) ( 512 -960 0 ) ( 512 -896 128 ) arcade/trench/trimsheet -256 0 0 1 1
+( 576 -960 128 ) ( 576 -960 0 ) ( 512 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 512 -896 0 ) ( 512 -960 0 ) ( 576 -896 0 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -896 128 ) ( 576 -960 128 ) ( 512 -896 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 512 -896 128 ) ( 512 -896 0 ) ( 576 -896 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -896 128 ) ( 576 -896 0 ) ( 576 -960 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 26
+{
+( 512 -896 -96 ) ( 512 -896 -64 ) ( 512 -960 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -960 -96 ) ( 512 -960 -64 ) ( 576 -960 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 512 -896 -96 ) ( 512 -960 -96 ) ( 576 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 576 -960 -64 ) ( 512 -960 -64 ) ( 576 -896 -64 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -896 -96 ) ( 576 -896 -64 ) ( 512 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -960 -96 ) ( 576 -960 -64 ) ( 576 -896 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 27
+{
+( 384 -1024 -96 ) ( 384 -960 -96 ) ( 384 -1024 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -1024 128 ) ( 448 -1024 128 ) ( 384 -1024 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -1024 -96 ) ( 448 -960 -96 ) ( 384 -1024 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 -1024 128 ) ( 384 -960 128 ) ( 448 -1024 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -960 128 ) ( 384 -960 -96 ) ( 448 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -1024 128 ) ( 448 -960 128 ) ( 448 -1024 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+}
+// brush 28
+{
+( 384 -960 128 ) ( 384 -960 0 ) ( 384 -896 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 448 -960 128 ) ( 448 -960 0 ) ( 384 -960 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 0 ) ( 384 -960 0 ) ( 448 -896 0 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -896 128 ) ( 448 -960 128 ) ( 384 -896 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -896 128 ) ( 384 -896 0 ) ( 448 -896 128 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -896 128 ) ( 448 -896 0 ) ( 448 -960 128 ) arcade/trench/trimsheet -256 0 0 1 1
+}
+// brush 29
+{
+( 384 -896 -96 ) ( 384 -896 -64 ) ( 384 -960 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -960 -96 ) ( 384 -960 -64 ) ( 448 -960 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 -96 ) ( 384 -960 -96 ) ( 448 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 448 -960 -64 ) ( 384 -960 -64 ) ( 448 -896 -64 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -896 -96 ) ( 448 -896 -64 ) ( 384 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -960 -96 ) ( 448 -960 -64 ) ( 448 -896 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+}
+// brush 30
+{
+( 128 -1152 -64 ) ( 128 -1151 -64 ) ( 128 -1152 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 128 -1152 -64 ) ( 128 -1152 -63 ) ( 129 -1152 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 128 -1152 -64 ) ( 129 -1152 -64 ) ( 128 -1151 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1088 128 ) ( 256 -1087 128 ) ( 257 -1088 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1088 0 ) ( 257 -1088 0 ) ( 256 -1088 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -1088 0 ) ( 256 -1088 1 ) ( 256 -1087 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 31
+{
+( 192 -640 -64 ) ( 192 -639 -64 ) ( 192 -640 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -640 -64 ) ( 192 -640 -63 ) ( 193 -640 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -640 -64 ) ( 193 -640 -64 ) ( 192 -639 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 128 0 ) ( 256 129 0 ) ( 257 128 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 128 0 ) ( 257 128 0 ) ( 256 128 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 128 0 ) ( 256 128 1 ) ( 256 129 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 32
+{
+( 256 -320 -64 ) ( 256 -319 -64 ) ( 256 -320 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -576 -64 ) ( 256 -576 -63 ) ( 257 -576 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -320 -64 ) ( 257 -320 -64 ) ( 256 -319 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -64 0 ) ( 320 -63 0 ) ( 321 -64 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -64 0 ) ( 321 -64 0 ) ( 320 -64 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -64 0 ) ( 320 -64 1 ) ( 320 -63 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 33
+{
+( 192 -640 0 ) ( 192 -736 -32 ) ( 192 -736 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -736 -32 ) ( 224 -736 -32 ) ( 224 -736 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -640 0 ) ( 224 -640 0 ) ( 224 -736 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -736 -64 ) ( 224 -640 -64 ) ( 192 -640 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -640 -64 ) ( 224 -640 0 ) ( 192 -640 0 ) arcade/trench/trimsheet 0 32 0 1 2
+( 224 -736 -32 ) ( 224 -640 0 ) ( 224 -640 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 34
+{
+( 192 -768 -64 ) ( 192 -767 -64 ) ( 192 -768 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -768 -64 ) ( 192 -768 -63 ) ( 193 -768 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -768 -64 ) ( 193 -768 -64 ) ( 192 -767 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -736 -32 ) ( 224 -735 -32 ) ( 225 -736 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -736 -32 ) ( 225 -736 -32 ) ( 224 -736 -31 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -736 -32 ) ( 224 -736 -31 ) ( 224 -735 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 35
+{
+( 192 -768 -64 ) ( 192 -768 -32 ) ( 192 -928 -64 ) arcade/trench/trimsheet -307.2 0 0 1.6666667 1
+( 224 -928 -64 ) ( 192 -928 -64 ) ( 192 -768 -32 ) arcade/trench/trimsheet 0 307.19998 0 1 1.6666667
+( 224 -928 -64 ) ( 224 -768 -64 ) ( 192 -768 -64 ) arcade/trench/trimsheet 0 307.2 0 1 1.6666667
+( 224 -768 -64 ) ( 224 -768 -32 ) ( 192 -768 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -928 -64 ) ( 224 -768 -32 ) ( 224 -768 -64 ) arcade/trench/trimsheet -307.2 0 0 1.6666667 1
+}
+// brush 36
+{
+( 224 -928 -64 ) ( 224 -927 -64 ) ( 224 -928 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -928 -64 ) ( 224 -928 -63 ) ( 225 -928 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 224 -928 -64 ) ( 225 -928 -64 ) ( 224 -927 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -640 0 ) ( 256 -639 0 ) ( 257 -640 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -640 -32 ) ( 257 -640 -32 ) ( 256 -640 -31 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -640 -32 ) ( 256 -640 -31 ) ( 256 -639 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 37
+{
+( 192 -768 96 ) ( 192 -767 96 ) ( 192 -768 97 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -768 96 ) ( 192 -768 97 ) ( 193 -768 96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -768 96 ) ( 193 -768 96 ) ( 192 -767 96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -640 128 ) ( 320 -639 128 ) ( 321 -640 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -640 128 ) ( 321 -640 128 ) ( 320 -640 129 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -640 128 ) ( 320 -640 129 ) ( 320 -639 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 38
+{
+( 192 -832 96 ) ( 192 -831 96 ) ( 192 -832 97 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -832 96 ) ( 192 -832 97 ) ( 193 -832 96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -832 96 ) ( 193 -832 96 ) ( 192 -831 96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -768 160 ) ( 320 -767 160 ) ( 321 -768 160 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -768 128 ) ( 321 -768 128 ) ( 320 -768 129 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -768 128 ) ( 320 -768 129 ) ( 320 -767 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 39
+{
+( 192 -672 96 ) ( 192 -671 96 ) ( 192 -672 97 ) arcade/trench/trimsheet -160 0 0 1 1
+( 192 -672 96 ) ( 192 -672 97 ) ( 193 -672 96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 192 -672 96 ) ( 193 -672 96 ) ( 192 -671 96 ) arcade/trench/trimsheet 0 160 0 1 1
+( 320 -608 160 ) ( 320 -607 160 ) ( 321 -608 160 ) arcade/trench/trimsheet 0 160 0 1 1
+( 320 -608 128 ) ( 321 -608 128 ) ( 320 -608 129 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -608 128 ) ( 320 -608 129 ) ( 320 -607 128 ) arcade/trench/trimsheet -160 0 0 1 1
+}
+// brush 40
+{
+( 320 -896 -96 ) ( 320 -192 -96 ) ( 320 -896 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -896 128 ) ( 384 -896 128 ) ( 320 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 384 -896 -96 ) ( 384 -192 -96 ) ( 320 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 320 -896 128 ) ( 320 -192 128 ) ( 384 -896 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 -192 128 ) ( 320 -192 -96 ) ( 384 -192 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -896 128 ) ( 384 -192 128 ) ( 384 -896 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 41
+{
+( 320 -192 128 ) ( 320 -192 64 ) ( 320 -128 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 384 -192 128 ) ( 384 -192 64 ) ( 320 -192 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 320 -128 64 ) ( 320 -192 64 ) ( 384 -128 64 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 128 ) ( 384 -192 128 ) ( 320 -128 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 -128 128 ) ( 320 -128 64 ) ( 384 -128 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 128 ) ( 384 -128 64 ) ( 384 -192 128 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 42
+{
+( 320 -128 -96 ) ( 320 -128 0 ) ( 320 -192 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -192 -96 ) ( 320 -192 0 ) ( 384 -192 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 320 -128 -96 ) ( 320 -192 -96 ) ( 384 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 -192 0 ) ( 320 -192 0 ) ( 384 -128 0 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 -96 ) ( 384 -128 0 ) ( 320 -128 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -192 -96 ) ( 384 -192 0 ) ( 384 -128 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 43
+{
+( 384 -896 -96 ) ( 384 -192 -96 ) ( 384 -896 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -896 128 ) ( 448 -896 128 ) ( 384 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 448 -896 -96 ) ( 448 -192 -96 ) ( 384 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 -896 128 ) ( 384 -192 128 ) ( 448 -896 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -192 128 ) ( 384 -192 -96 ) ( 448 -192 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -896 128 ) ( 448 -192 128 ) ( 448 -896 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 44
+{
+( 384 -192 128 ) ( 384 -192 64 ) ( 384 -128 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 448 -192 128 ) ( 448 -192 64 ) ( 384 -192 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 64 ) ( 384 -192 64 ) ( 448 -128 64 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -128 128 ) ( 448 -192 128 ) ( 384 -128 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -128 128 ) ( 384 -128 64 ) ( 448 -128 128 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -128 128 ) ( 448 -128 64 ) ( 448 -192 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 45
+{
+( 384 -128 -96 ) ( 384 -128 0 ) ( 384 -192 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -192 -96 ) ( 384 -192 0 ) ( 448 -192 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 -96 ) ( 384 -192 -96 ) ( 448 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 448 -192 0 ) ( 384 -192 0 ) ( 448 -128 0 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -128 -96 ) ( 448 -128 0 ) ( 384 -128 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -192 -96 ) ( 448 -192 0 ) ( 448 -128 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 46
+{
+( 448 160 128 ) ( 448 0 128 ) ( 448 160 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 0 -96 ) ( 448 0 -96 ) ( 512 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 448 160 -96 ) ( 448 0 -96 ) ( 512 160 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 512 160 128 ) ( 512 0 128 ) ( 448 160 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 448 160 -96 ) ( 512 160 -96 ) ( 448 160 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 512 160 -96 ) ( 512 0 -96 ) ( 512 160 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 47
+{
+( 7072 -1760 -96 ) ( 7072 -1056 -96 ) ( 7072 -1760 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 7072 -1760 128 ) ( 7136 -1760 128 ) ( 7072 -1760 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 7136 -1760 -96 ) ( 7136 -1056 -96 ) ( 7072 -1760 -96 ) arcade/trench/trimsheet -480 -241 0 1 1
+( 7072 -1760 128 ) ( 7072 -1056 128 ) ( 7136 -1760 128 ) arcade/trench/trimsheet -640 -672 0 1 1
+( 7072 -1056 128 ) ( 7072 -1056 -96 ) ( 7136 -1056 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 7136 -1760 128 ) ( 7136 -1056 128 ) ( 7136 -1760 -96 ) arcade/trench/trimsheet 256 0 0 1 1
+}
+// brush 48
+{
+( 448 -64 128 ) ( 448 -64 0 ) ( 448 0 128 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -64 128 ) ( 512 -64 0 ) ( 448 -64 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 448 0 0 ) ( 448 -64 0 ) ( 512 0 0 ) arcade/trench/trimsheet -192 0 0 1 1
+( 512 0 128 ) ( 512 -64 128 ) ( 448 0 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 448 0 128 ) ( 448 0 0 ) ( 512 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 512 0 128 ) ( 512 0 0 ) ( 512 -64 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 49
+{
+( 320 160 128 ) ( 320 0 128 ) ( 320 160 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 384 0 -96 ) ( 320 0 -96 ) ( 384 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 320 160 -96 ) ( 320 0 -96 ) ( 384 160 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 160 128 ) ( 384 0 128 ) ( 320 160 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 160 -96 ) ( 384 160 -96 ) ( 320 160 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 384 160 -96 ) ( 384 0 -96 ) ( 384 160 128 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 50
+{
+( 320 -128 -96 ) ( 320 -64 -96 ) ( 320 -128 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 -128 128 ) ( 384 -128 128 ) ( 320 -128 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 384 -128 -96 ) ( 384 -64 -96 ) ( 320 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 320 -128 128 ) ( 320 -64 128 ) ( 384 -128 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 -64 128 ) ( 320 -64 -96 ) ( 384 -64 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 384 -128 128 ) ( 384 -64 128 ) ( 384 -128 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 51
+{
+( 320 -64 128 ) ( 320 -64 0 ) ( 320 0 128 ) arcade/trench/trimsheet 0 0 0 1 1
+( 384 -64 128 ) ( 384 -64 0 ) ( 320 -64 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 320 0 0 ) ( 320 -64 0 ) ( 384 0 0 ) arcade/trench/trimsheet -192 0 0 1 1
+( 384 0 128 ) ( 384 -64 128 ) ( 320 0 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 320 0 128 ) ( 320 0 0 ) ( 384 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 384 0 128 ) ( 384 0 0 ) ( 384 -64 128 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 52
+{
+( 384 160 128 ) ( 384 0 128 ) ( 384 160 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 448 0 -96 ) ( 384 0 -96 ) ( 448 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 384 160 -96 ) ( 384 0 -96 ) ( 448 160 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 448 160 128 ) ( 448 0 128 ) ( 384 160 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 160 -96 ) ( 448 160 -96 ) ( 384 160 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 448 160 -96 ) ( 448 0 -96 ) ( 448 160 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 53
+{
+( 384 -128 -96 ) ( 384 -64 -96 ) ( 384 -128 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 384 -128 128 ) ( 448 -128 128 ) ( 384 -128 -96 ) arcade/trench/trimsheet -128 0 0 1 1
+( 448 -128 -96 ) ( 448 -64 -96 ) ( 384 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 384 -128 128 ) ( 384 -64 128 ) ( 448 -128 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 -64 128 ) ( 384 -64 -96 ) ( 448 -64 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 448 -128 128 ) ( 448 -64 128 ) ( 448 -128 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 54
+{
+( 384 -64 128 ) ( 384 -64 0 ) ( 384 0 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 448 -64 128 ) ( 448 -64 0 ) ( 384 -64 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 384 0 0 ) ( 384 -64 0 ) ( 448 0 0 ) arcade/trench/trimsheet -192 0 0 1 1
+( 448 0 128 ) ( 448 -64 128 ) ( 384 0 128 ) arcade/trench/trimsheet -640 320 0 1 1
+( 384 0 128 ) ( 384 0 0 ) ( 448 0 128 ) arcade/trench/trimsheet -192 0 0 1 1
+( 448 0 128 ) ( 448 0 0 ) ( 448 -64 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 55
+{
+( 448 -192 -32 ) ( 448 -191 -32 ) ( 448 -192 -31 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -192 -32 ) ( 448 -192 -31 ) ( 449 -192 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 448 -192 -32 ) ( 449 -192 -32 ) ( 448 -191 -32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -128 0 ) ( 576 -127 0 ) ( 577 -128 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -128 0 ) ( 577 -128 0 ) ( 576 -128 1 ) arcade/trench/trimsheet 0 0 0 1 1
+( 576 -128 0 ) ( 576 -128 1 ) ( 576 -127 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 56
+{
+( 256 144 -64 ) ( 256 145 -64 ) ( 256 144 -63 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 144 -64 ) ( 256 144 -63 ) ( 257 144 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 144 -64 ) ( 257 144 -64 ) ( 256 145 -64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 160 -48 ) ( 320 161 -48 ) ( 321 160 -48 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 160 -48 ) ( 321 160 -48 ) ( 320 160 -47 ) arcade/trench/trimsheet 0 0 0 1 1
+( 320 160 -48 ) ( 320 160 -47 ) ( 320 161 -48 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 57
+{
+( 672 160 128 ) ( 672 -1088 128 ) ( 672 160 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 704 -1088 -96 ) ( 672 -1088 -96 ) ( 704 -1088 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 704 160 -96 ) ( 672 160 -96 ) ( 704 -1088 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 704 -1088 128 ) ( 672 -1088 128 ) ( 704 160 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 704 160 128 ) ( 672 160 128 ) ( 704 160 -96 ) arcade/trench/trimsheet -480 0 0 1 1
+( 704 -1088 128 ) ( 704 160 128 ) ( 704 -1088 -96 ) arcade/trench/trimsheet -32 0 0 1 1
+}
+// brush 58
+{
+( 576 160 128 ) ( 576 -128 128 ) ( 576 160 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 576 -128 128 ) ( 672 -128 128 ) ( 576 -128 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 160 -96 ) ( 576 -128 -96 ) ( 672 160 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 672 160 128 ) ( 672 -128 128 ) ( 576 160 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 160 -96 ) ( 672 160 -96 ) ( 576 160 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 672 160 -96 ) ( 672 -128 -96 ) ( 672 160 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 59
+{
+( 576 -128 -96 ) ( 576 -128 0 ) ( 576 -192 -96 ) arcade/trench/trimsheet -64 0 0 1 1
+( 576 -192 -96 ) ( 576 -192 0 ) ( 672 -192 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 -128 -96 ) ( 576 -192 -96 ) ( 672 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 576 -128 0 ) ( 672 -128 0 ) ( 576 -192 0 ) arcade/trench/trimsheet -160 0 0 1 1
+( 672 -128 -96 ) ( 672 -128 0 ) ( 576 -128 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 672 -192 -96 ) ( 672 -192 0 ) ( 672 -128 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 60
+{
+( 512 160 128 ) ( 512 -128 128 ) ( 512 160 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+( 576 -128 -96 ) ( 512 -128 -96 ) ( 576 -128 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 512 160 -96 ) ( 512 -128 -96 ) ( 576 160 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 576 160 128 ) ( 576 -128 128 ) ( 512 160 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 512 160 -96 ) ( 576 160 -96 ) ( 512 160 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 576 160 -96 ) ( 576 -128 -96 ) ( 576 160 128 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 61
+{
+( 512 -896 -96 ) ( 512 -192 -96 ) ( 512 -896 128 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -896 128 ) ( 576 -896 128 ) ( 512 -896 -96 ) arcade/trench/trimsheet 128 0 0 1 1
+( 576 -896 -96 ) ( 576 -192 -96 ) ( 512 -896 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 512 -896 128 ) ( 512 -192 128 ) ( 576 -896 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 512 -192 128 ) ( 512 -192 -96 ) ( 576 -192 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 -896 128 ) ( 576 -192 128 ) ( 576 -896 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 62
+{
+( 512 -128 -96 ) ( 512 -128 0 ) ( 512 -192 -96 ) arcade/trench/trimsheet -256 0 0 1 1
+( 512 -192 -96 ) ( 512 -192 0 ) ( 576 -192 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 512 -128 -96 ) ( 512 -192 -96 ) ( 576 -128 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 512 -128 0 ) ( 576 -128 0 ) ( 512 -192 0 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 -128 -96 ) ( 576 -128 0 ) ( 512 -128 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 576 -192 -96 ) ( 576 -192 0 ) ( 576 -128 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 63
+{
+( 576 -1088 -96 ) ( 576 -192 -96 ) ( 576 -1088 128 ) arcade/trench/trimsheet -64 0 0 1 1
+( 576 -1088 128 ) ( 608 -1088 128 ) ( 576 -1088 -96 ) arcade/trench/trimsheet -480 0 0 1 1
+( 576 -1088 -96 ) ( 608 -1088 -96 ) ( 576 -192 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 576 -192 128 ) ( 608 -192 128 ) ( 576 -1088 128 ) arcade/trench/trimsheet 0 -352 0 1 1
+( 576 -192 -96 ) ( 608 -192 -96 ) ( 576 -192 128 ) arcade/trench/trimsheet -160 0 0 1 1
+( 608 -192 128 ) ( 608 -192 -96 ) ( 608 -1088 128 ) arcade/trench/trimsheet 352 0 0 1 1
+}
+// brush 64
+{
+( 608 -1088 -96 ) ( 608 -576 -96 ) ( 608 -1088 128 ) arcade/trench/trimsheet 352 0 0 1 1
+( 672 -1088 -96 ) ( 608 -1088 -96 ) ( 672 -1088 128 ) arcade/trench/trimsheet -480 0 0 1 1
+( 672 -1088 -96 ) ( 672 -576 -96 ) ( 608 -1088 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 608 -1088 128 ) ( 608 -576 128 ) ( 672 -1088 128 ) arcade/trench/trimsheet 0 -352 0 1 1
+( 672 -576 -96 ) ( 672 -576 128 ) ( 608 -576 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -1088 128 ) ( 672 -576 128 ) ( 672 -1088 -96 ) arcade/trench/trimsheet 352 0 0 1 1
+}
+// brush 65
+{
+( 608 -192 -96 ) ( 608 -192 0 ) ( 608 -576 -96 ) arcade/trench/trimsheet 352 0 0 1 1
+( 608 -576 -96 ) ( 608 -576 0 ) ( 672 -576 -96 ) arcade/trench/trimsheet 0 0 0 1 1
+( 608 -192 -96 ) ( 608 -576 -96 ) ( 672 -192 -96 ) arcade/trench/trimsheet -480 32 0 1 1
+( 608 -576 0 ) ( 608 -192 0 ) ( 672 -576 0 ) arcade/trench/trimsheet 0 -352 0 1 1
+( 672 -192 -96 ) ( 672 -192 0 ) ( 608 -192 -96 ) arcade/trench/trimsheet -160 0 0 1 1
+( 672 -576 -96 ) ( 672 -576 0 ) ( 672 -192 -96 ) arcade/trench/trimsheet 352 0 0 1 1
+}
+// brush 66
+{
+( 608 -384 64 ) ( 608 -576 128 ) ( 608 -576 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 608 -576 128 ) ( 672 -576 128 ) ( 672 -576 0 ) arcade/trench/trimsheet 0 0 0 1 2
+( 672 -576 0 ) ( 672 -384 0 ) ( 608 -384 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -576 128 ) ( 608 -576 128 ) ( 608 -384 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -384 0 ) ( 672 -384 64 ) ( 608 -384 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -576 128 ) ( 672 -384 64 ) ( 672 -384 0 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 67
+{
+( 608 -384 32 ) ( 608 -383 32 ) ( 608 -384 33 ) arcade/trench/trimsheet 0 0 0 1 1
+( 608 -384 32 ) ( 608 -384 33 ) ( 609 -384 32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 608 -384 32 ) ( 609 -384 32 ) ( 608 -383 32 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -288 64 ) ( 672 -287 64 ) ( 673 -288 64 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -288 64 ) ( 673 -288 64 ) ( 672 -288 65 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -288 64 ) ( 672 -288 65 ) ( 672 -287 64 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 68
+{
+( 608 -288 64 ) ( 608 -288 0 ) ( 608 -192 0 ) arcade/trench/trimsheet -32 0 0 1 1
+( 608 -288 64 ) ( 672 -288 64 ) ( 672 -288 0 ) arcade/trench/trimsheet 0 0 0 1 1
+( 672 -288 0 ) ( 672 -192 0 ) ( 608 -192 0 ) arcade/trench/trimsheet 0 32 0 1 1
+( 672 -288 64 ) ( 608 -288 64 ) ( 608 -192 0 ) arcade/trench/trimsheet 0 31.999998 0 1 1
+( 672 -288 64 ) ( 672 -192 0 ) ( 672 -288 0 ) arcade/trench/trimsheet -32 0 0 1 1
+}
+// brush 69
+{
+( -240 -128 272 ) ( -240 -127 272 ) ( -240 -128 273 ) arcade/trench/trimsheet 0 0 0 1 1
+( -240 -128 272 ) ( -240 -128 273 ) ( -239 -128 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( -240 -128 272 ) ( -239 -128 272 ) ( -240 -127 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( -112 112 384 ) ( -112 113 384 ) ( -111 112 384 ) arcade/trench/trimsheet 0 0 0 1 1
+( -112 112 288 ) ( -111 112 288 ) ( -112 112 289 ) arcade/trench/trimsheet 0 0 0 1 1
+( -112 112 288 ) ( -112 112 289 ) ( -112 113 288 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 70
+{
+( 32 -16 272 ) ( 32 -15 272 ) ( 32 -16 273 ) arcade/trench/trimsheet -64 0 0 1 1
+( 32 -16 272 ) ( 32 -16 273 ) ( 33 -16 272 ) arcade/trench/trimsheet -16 0 0 1 1
+( 32 -16 272 ) ( 33 -16 272 ) ( 32 -15 272 ) arcade/trench/trimsheet -16 64 0 1 1
+( 96 64 336 ) ( 96 65 336 ) ( 97 64 336 ) arcade/trench/trimsheet -16 64 0 1 1
+( 96 64 288 ) ( 97 64 288 ) ( 96 64 289 ) arcade/trench/trimsheet -16 0 0 1 1
+( 96 64 288 ) ( 96 64 289 ) ( 96 65 288 ) arcade/trench/trimsheet -64 0 0 1 1
+}
+// brush 71
+{
+( 64 -48 272 ) ( 64 -47 272 ) ( 64 -48 273 ) arcade/trench/trimsheet 0 0 0 1 1
+( 64 -48 272 ) ( 64 -48 273 ) ( 65 -48 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( 64 -48 272 ) ( 65 -48 272 ) ( 64 -47 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( 96 -32 304 ) ( 96 -31 304 ) ( 97 -32 304 ) arcade/trench/trimsheet 0 0 0 1 1
+( 96 -32 288 ) ( 97 -32 288 ) ( 96 -32 289 ) arcade/trench/trimsheet 0 0 0 1 1
+( 96 -32 288 ) ( 96 -32 289 ) ( 96 -31 288 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 72
+{
+( 48 -112 368 ) ( 48 -111 368 ) ( 48 -112 369 ) arcade/trench/trimsheet 96 32 0 1 1
+( 48 -144 368 ) ( 48 -144 369 ) ( 49 -144 368 ) arcade/trench/trimsheet 16 32 0 1 1
+( 48 -112 368 ) ( 49 -112 368 ) ( 48 -111 368 ) arcade/trench/trimsheet 16 -96 0 1 1
+( 96 -80 384 ) ( 96 -79 384 ) ( 97 -80 384 ) arcade/trench/trimsheet 16 -96 0 1 1
+( 96 -128 384 ) ( 97 -128 384 ) ( 96 -128 385 ) arcade/trench/trimsheet 16 32 0 1 1
+( 96 -80 384 ) ( 96 -80 385 ) ( 96 -79 384 ) arcade/trench/trimsheet 96 32 0 1 1
+}
+// brush 73
+{
+( -48 -336 336 ) ( -48 -335 336 ) ( -48 -336 337 ) arcade/trench/trimsheet 256 64 0 1 1
+( -48 -336 336 ) ( -48 -336 337 ) ( -47 -336 336 ) arcade/trench/trimsheet 64 64 0 1 1
+( -48 -336 336 ) ( -47 -336 336 ) ( -48 -335 336 ) arcade/trench/trimsheet 64 -256 0 1 1
+( 16 -256 400 ) ( 16 -255 400 ) ( 17 -256 400 ) arcade/trench/trimsheet 64 -256 0 1 1
+( 16 -256 352 ) ( 17 -256 352 ) ( 16 -256 353 ) arcade/trench/trimsheet 64 64 0 1 1
+( 16 -256 352 ) ( 16 -256 353 ) ( 16 -255 352 ) arcade/trench/trimsheet 256 64 0 1 1
+}
+// brush 74
+{
+( 160 -160 272 ) ( 160 -159 272 ) ( 160 -160 273 ) arcade/trench/trimsheet 16 0 0 1 1
+( 160 -160 272 ) ( 160 -160 273 ) ( 161 -160 272 ) arcade/trench/trimsheet -32 0 0 1 1
+( 160 -160 272 ) ( 161 -160 272 ) ( 160 -159 272 ) arcade/trench/trimsheet -32 -16 0 1 1
+( 192 -64 320 ) ( 192 -63 320 ) ( 193 -64 320 ) arcade/trench/trimsheet -32 -16 0 1 1
+( 192 -64 288 ) ( 193 -64 288 ) ( 192 -64 289 ) arcade/trench/trimsheet -32 0 0 1 1
+( 192 -64 288 ) ( 192 -64 289 ) ( 192 -63 288 ) arcade/trench/trimsheet 16 0 0 1 1
+}
+// brush 75
+{
+( 48 -176 160 ) ( 48 -175 160 ) ( 48 -176 161 ) arcade/trench/trimsheet 64 -112 0 1 1
+( 48 -176 160 ) ( 48 -176 161 ) ( 49 -176 160 ) arcade/trench/trimsheet 64 -112 0 1 1
+( 48 -176 160 ) ( 49 -176 160 ) ( 48 -175 160 ) arcade/trench/trimsheet 64 -64 0 1 1
+( 64 -96 208 ) ( 64 -95 208 ) ( 65 -96 208 ) arcade/trench/trimsheet 64 -64 0 1 1
+( 64 -128 176 ) ( 65 -128 176 ) ( 64 -128 177 ) arcade/trench/trimsheet 64 -112 0 1 1
+( 80 -96 176 ) ( 80 -96 177 ) ( 80 -95 176 ) arcade/trench/trimsheet 64 -112 0 1 1
+}
+// brush 76
+{
+( 32 -32 320 ) ( 32 -31 320 ) ( 32 -32 321 ) arcade/trench/trimsheet -144 0 0 1 1
+( 32 -32 320 ) ( 32 -32 321 ) ( 33 -32 320 ) arcade/trench/trimsheet 96 0 0 1 1
+( 32 -32 320 ) ( 33 -32 320 ) ( 32 -31 320 ) arcade/trench/trimsheet 96 144 0 1 1
+( 64 64 336 ) ( 64 65 336 ) ( 65 64 336 ) arcade/trench/trimsheet 96 144 0 1 1
+( 64 64 336 ) ( 65 64 336 ) ( 64 64 337 ) arcade/trench/trimsheet 96 0 0 1 1
+( 64 64 336 ) ( 64 64 337 ) ( 64 65 336 ) arcade/trench/trimsheet -144 0 0 1 1
+}
+// brush 77
+{
+( 16 -208 272 ) ( 16 -207 272 ) ( 16 -208 273 ) arcade/trench/trimsheet 0 0 0 1 1
+( 16 -208 272 ) ( 16 -208 273 ) ( 17 -208 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( 16 -208 272 ) ( 17 -208 272 ) ( 16 -207 272 ) arcade/trench/trimsheet 0 0 0 1 1
+( 128 -80 288 ) ( 128 -79 288 ) ( 129 -80 288 ) arcade/trench/trimsheet 0 0 0 1 1
+( 128 -80 288 ) ( 129 -80 288 ) ( 128 -80 289 ) arcade/trench/trimsheet 0 0 0 1 1
+( 128 -80 288 ) ( 128 -80 289 ) ( 128 -79 288 ) arcade/trench/trimsheet 0 0 0 1 1
+}
+// brush 78
+{
+( 32 -157.85640646055106 312 ) ( 32 -156.8564064605511 312 ) ( 32 -157.856406460551 313 ) arcade/trench/trimsheet -82.14359 40 0 1 1
+( 32 -157.85640646055106 312 ) ( 32 -157.856406460551 313 ) ( 33 -157.85640646055106 312 ) arcade/trench/trimsheet -80 40 0 1 1
+( 32 -157.85640646055106 312 ) ( 33 -157.85640646055106 312 ) ( 32 -156.8564064605511 312 ) arcade/trench/trimsheet -80 82.14359 0 1 1
+( 144 -45.856406460551 328 ) ( 144 -44.856406460551 328 ) ( 145 -45.856406460551 328 ) arcade/trench/trimsheet -80 82.14359 0 1 1
+( 144 -77.856406460551 328 ) ( 145 -77.856406460551 328 ) ( 144 -77.856406460551 329 ) arcade/trench/trimsheet -80 40 0 1 1
+( 112 -45.856406460551 328 ) ( 112 -45.85640646055106 329 ) ( 112 -44.856406460551 328 ) arcade/trench/trimsheet -82.14359 40 0 1 1
+}
+// brush 79
+{
+( 48 -64 368 ) ( 48 -63 368 ) ( 48 -64 369 ) arcade/trench/trimsheet 48 32 0 1 1
+( 48 -96 368 ) ( 48 -96 369 ) ( 49 -96 368 ) arcade/trench/trimsheet 16 32 0 1 1
+( 48 -64 368 ) ( 49 -64 368 ) ( 48 -63 368 ) arcade/trench/trimsheet 16 -48 0 1 1
+( 96 -32 384 ) ( 96 -31 384 ) ( 97 -32 384 ) arcade/trench/trimsheet 16 -48 0 1 1
+( 96 -80 384 ) ( 97 -80 384 ) ( 96 -80 385 ) arcade/trench/trimsheet 16 32 0 1 1
+( 96 -32 384 ) ( 96 -32 385 ) ( 96 -31 384 ) arcade/trench/trimsheet 48 32 0 1 1
+}
+// brush 80
+{
+( 0 -512 368 ) ( 0 -511 368 ) ( 0 -512 369 ) arcade/trench/trimsheet 32 96 0 1 1
+( 0 -512 368 ) ( 0 -512 369 ) ( 1 -512 368 ) arcade/trench/trimsheet 144 96 0 1 1
+( 0 -512 368 ) ( 1 -512 368 ) ( 0 -511 368 ) arcade/trench/trimsheet 144 -32 0 1 1
+( 64 -368 416 ) ( 64 -367 416 ) ( 65 -368 416 ) arcade/trench/trimsheet 144 -32 0 1 1
+( 64 -368 384 ) ( 65 -368 384 ) ( 64 -368 385 ) arcade/trench/trimsheet 144 96 0 1 1
+( 64 -368 384 ) ( 64 -368 385 ) ( 64 -367 384 ) arcade/trench/trimsheet 32 96 0 1 1
+}
+// brush 81
+{
+( 96 -480 400 ) ( 96 -479 400 ) ( 96 -480 401 ) arcade/trench/trimsheet 0 128 0 1 1
+( 96 -480 400 ) ( 96 -480 401 ) ( 97 -480 400 ) arcade/trench/trimsheet 0 128 0 1 1
+( 96 -480 400 ) ( 97 -480 400 ) ( 96 -479 400 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -288 544 ) ( 256 -287 544 ) ( 257 -288 544 ) arcade/trench/trimsheet 0 0 0 1 1
+( 256 -288 416 ) ( 257 -288 416 ) ( 256 -288 417 ) arcade/trench/trimsheet 0 128 0 1 1
+( 256 -288 416 ) ( 256 -288 417 ) ( 256 -287 416 ) arcade/trench/trimsheet 0 128 0 1 1
+}
+}

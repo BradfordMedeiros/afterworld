@@ -1,14 +1,191 @@
-# Generated scene
-
+# Generated scene 
+mesh-474732043:mesh:../gameresources/build/uncategorized/whiteboard.gltf
+mesh-474732043:vmscript:../afterworld/data/cvm/util/whiteboard.c
+mesh-474732043:physics:enabled
+mesh-474732043:scale:0.6666 0.6666 0.6666
+mesh-474732043:position:12.2765 56.8637 -20.6919
+[prefab-instance-332215282:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-332215282:position:0 100 0
+cached-model260547132:disabled:true
+cached-model260547132:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model260547132:position:10000 -10000 10000
+cached-model89550673:disabled:true
+cached-model89550673:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model89550673:position:10000 -10000 10000
+cached-model1913816246:disabled:true
+cached-model1913816246:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model1913816246:position:10000 -10000 10000
+cached-model1178200005:disabled:true
+cached-model1178200005:mesh:../gameresources/weapons/railgun.obj
+cached-model1178200005:position:10000 -10000 10000
+cached-model932017953:disabled:true
+cached-model932017953:mesh:../gameresources/build/weapons/fork.gltf
+cached-model932017953:position:10000 -10000 10000
+cached-model171299146/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
+cached-model171299146/neutral_bone:rotation:0 -1 -1.78814e-07 0
+cached-model1188687738/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
+cached-model544303802:disabled:true
+cached-model544303802:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model544303802:position:10000 -10000 10000
+cached-model92424568:disabled:true
+cached-model92424568:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model92424568:position:10000 -10000 10000
+cached-model782024175:disabled:true
+cached-model782024175:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model782024175:position:10000 -10000 10000
+cached-model1815809284:disabled:true
+cached-model1815809284:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model1815809284:position:10000 -10000 10000
+cached-model1372276962:disabled:true
+cached-model1372276962:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model1372276962:position:10000 -10000 10000
+cached-model1188687738:disabled:true
+cached-model1188687738:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model1188687738:position:10000 -10000 10000
+cached-model365365592:disabled:true
+cached-model365365592:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model365365592:position:10000 -10000 10000
+cached-model514322757:disabled:true
+cached-model514322757:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model514322757:position:10000 -10000 10000
+cached-model266844229:disabled:true
+cached-model266844229:mesh:../gameresources/build/weapons/fork.gltf
+cached-model266844229:position:10000 -10000 10000
+cached-model679253932:disabled:true
+cached-model679253932:mesh:../gameresources/build/weapons/fork.gltf
+cached-model679253932:position:10000 -10000 10000
+cached-model1006931365:disabled:true
+cached-model1006931365:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model1006931365:position:10000 -10000 10000
+cached-model645075071:disabled:true
+cached-model645075071:mesh:../gameresources/weapons/railgun.obj
+cached-model645075071:position:10000 -10000 10000
+cached-model556739574:disabled:true
+cached-model556739574:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model556739574:position:10000 -10000 10000
+[prefab-instance-1340563490:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-1340563490:position:0 100 0
+[player:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[player:position:0 0 1136
+!light:globallight:true
+!light:angle:-10
+!light:type:directional
+!light:rotation:0 1 1.19209e-07 0
+!light:position:0 1500 0
+cached-model787896077:disabled:true
+cached-model787896077:mesh:../gameresources/build/weapons/fork.gltf
+cached-model787896077:position:10000 -10000 10000
+cached-model1521699362:disabled:true
+cached-model1521699362:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model1521699362:position:10000 -10000 10000
+[prefab-instance-1089846899:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-1089846899:position:0 100 0
+cached-model1581915976:disabled:true
+cached-model1581915976:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model1581915976:position:10000 -10000 10000
+cached-model47401885:disabled:true
+cached-model47401885:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model47401885:position:10000 -10000 10000
+mesh-475129507:mesh:../gameresources/build/meshy/me_classic.gltf
+mesh-475129507:scale:9.0829 9.0829 9.0829
+mesh-475129507:position:0.3338 58.5714 -34.8459
+cached-model2079656079:disabled:true
+cached-model2079656079:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model2079656079:position:10000 -10000 10000
+cached-model1125882488:disabled:true
+cached-model1125882488:mesh:../gameresources/weapons/railgun.obj
+cached-model1125882488:position:10000 -10000 10000
+mesh-731493045:stopbutton:true
+mesh-731493045:mesh:../gameresources/build/meshy/button_stop.gltf
+mesh-731493045:rotation:8.74228e-08 0 1 0
+mesh-731493045:position:-10.3982 56.7616 -0.0862
+cached-model1459864099:disabled:true
+cached-model1459864099:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model1459864099:position:10000 -10000 10000
+cached-model400944730:disabled:true
+cached-model400944730:mesh:../gameresources/build/weapons/fork.gltf
+cached-model400944730:position:10000 -10000 10000
+cached-model1890119534:disabled:true
+cached-model1890119534:mesh:../gameresources/build/weapons/fork.gltf
+cached-model1890119534:position:10000 -10000 10000
+cached-model1152242417:disabled:true
+cached-model1152242417:mesh:../gameresources/weapons/railgun.obj
+cached-model1152242417:position:10000 -10000 10000
+cached-model1825792869:disabled:true
+cached-model1825792869:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model1825792869:position:10000 -10000 10000
+cached-model2079656079/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
+cached-model1521699362/neutral_bone:rotation:0 -1 -1.78814e-07 0
+cached-model171299146:disabled:true
+cached-model171299146:mesh:../gameresources/build/weapons/nailpistol.gltf
+cached-model171299146:position:10000 -10000 10000
+cached-model822197272:disabled:true
+cached-model822197272:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model822197272:position:10000 -10000 10000
+[prefab-instance-1623280058:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-1623280058:position:0 100 0
+cached-model1007173245:disabled:true
+cached-model1007173245:mesh:../gameresources/weapons/railgun.obj
+cached-model1007173245:position:10000 -10000 10000
+cached-model868508404:disabled:true
+cached-model868508404:mesh:../gameresources/weapons/railgun.obj
+cached-model868508404:position:10000 -10000 10000
+cached-model1901781837:disabled:true
+cached-model1901781837:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model1901781837:position:10000 -10000 10000
+)text-331619737:value:Tomorrow's BAD Ideas
+)text-331619737:scale:2.1547 2.1547 2.1547
+)text-331619737:rotation:-1 0 1.19209e-07 0
+)text-331619737:position:-30 66 -40
+cached-model739854366:disabled:true
+cached-model739854366:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model739854366:position:10000 -10000 10000
+cached-model643105127:disabled:true
+cached-model643105127:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model643105127:position:10000 -10000 10000
+cached-model1993602396:disabled:true
+cached-model1993602396:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model1993602396:position:10000 -10000 10000
+cached-model1294104099:disabled:true
+cached-model1294104099:mesh:../gameresources/build/weapons/ak47.gltf
+cached-model1294104099:position:10000 -10000 10000
+playerspawn:playerspawn:true
+playerspawn:position:0 100 0
+mesh-62046767:mesh:../gameresources/build/meshy/hvac.gltf
+mesh-62046767:vmscript:../afterworld/data/cvm/util/door.c
+mesh-62046767:physics_shape:shape_box
+mesh-62046767:physics:enabled
+mesh-62046767:scale:11.88 12.8 1
+mesh-62046767:rotation:1 0 1.19209e-07 0
+mesh-62046767:position:8.2045 60.2794 26.8969
+[prefab-instance-1742881014:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-1742881014:position:0 100 0
+cached-model479286833:disabled:true
+cached-model479286833:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model479286833:position:10000 -10000 10000
+cached-model556739574/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
+cached-model2079656079/neutral_bone:rotation:0 -1 -1.78814e-07 0
+mesh-989153533:tint:1 0.0847458 0.0847458 1
+mesh-989153533:mesh:../gameresources/build/meshy/barrel_wood.gltf
+mesh-989153533:rotation:-0.173648 3.27826e-09 -0.984808 0
+mesh-989153533:position:15.1392 56.4529 -41.3692
+cached-model911047818:disabled:true
+cached-model911047818:mesh:../gameresources/build/weapons/scrapgun.gltf
+cached-model911047818:position:10000 -10000 10000
+cached-model1188687738/neutral_bone:rotation:0 -1 -1.78814e-07 0
+cached-model556739574/neutral_bone:rotation:0 -1 -1.78814e-07 0
+cached-model1581915976/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
+cached-model1906527933:disabled:true
+cached-model1906527933:mesh:../gameresources/build/weapons/shotgun.gltf
+cached-model1906527933:position:10000 -10000 10000
+[prefab-instance-405313098:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
+[prefab-instance-405313098:position:0 100 0
+cached-model1581915976/neutral_bone:rotation:0 -1 -1.78814e-07 0
+cached-model2103827532:disabled:true
+cached-model2103827532:mesh:../gameresources/build/weapons/eyegun.gltf
+cached-model2103827532:position:10000 -10000 10000
+cached-model1521699362/Bone:rotation:-7.10543e-14 2.03888e-07 -1 90
 entity_worldspawn_0:mesh:../afterworld/scenes/levels/worlds/fps/city_rain_rooftop/map.map
 entity_worldspawn_0:physics_shape:shape_exact
 entity_worldspawn_0:physics:enabled
-entity_worldspawn_0:position:0 0 0
-
-[player:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
-[player:position:0 0 1136
-playerspawn:playerspawn:true
-playerspawn:position:0 100 0
-
-!light:globallight:true
-!light:position:0 0 1600
+entity_worldspawn_0:position:683.2 -113.6 -165.6

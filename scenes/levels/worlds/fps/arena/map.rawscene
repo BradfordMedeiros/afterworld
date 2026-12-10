@@ -1,4 +1,12 @@
 # Generated scene 
+
+ship:mesh:../gameresources/build/vehicles/spaceship.gltf
+ship:physics:enabled
+ship:physics_type:dynamic
+ship:physics_mass:1
+ship:position:-20 10 0
+
+
 platform_lowert:material:metal
 platform_lowert:texture:./res/textures/fonts/gamefont/image.png
 platform_lowert:texturesize:40 40
