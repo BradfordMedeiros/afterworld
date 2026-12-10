@@ -4,6 +4,7 @@
 std::vector<std::string> listFilesWithExtensionsFromPackage(std::string folder, std::vector<std::string> extensions);
 std::string readFileOrPackage(std::string filepath);
 bool fileExistsFromPackage(std::string filepath);
+extern CustomApiBindings* gameapi;
 
 std::unordered_map<std::string, WeaponParams> weapons;
 
@@ -278,6 +279,13 @@ WeaponParams parseWeaponJson(std::string filePath, std::string gunName){
     }
   }
 
+  {
+    auto it = doc.FindMember("script");
+    if (it != doc.MemberEnd() && it->value.IsString()) {
+      weaponParams.scriptPath = it->value.GetString();
+    }
+  }
+
   return weaponParams;
 }
 
@@ -389,6 +397,10 @@ void saveWeaponJson(std::string gunName){
   doc.AddMember("projectileParticle", rapidjson::Value(weaponParams.projectileParticleStr.c_str(), allocator), allocator);
   doc.AddMember("damage", weaponParams.damage, allocator);
 
+  if (weaponParams.scriptPath.has_value()){
+    doc.AddMember("script", rapidjson::Value(weaponParams.scriptPath->c_str(), allocator), allocator);
+  }
+
   if (weaponParams.fireAnimation.has_value()){
     doc.AddMember("fireAnimation", rapidjson::Value(weaponParams.fireAnimation->c_str(), allocator), allocator);
   }
@@ -428,6 +440,11 @@ bool validateWeapons(std::string resourcePath, bool isDirectory){
         std::cout << "\033[31mError: weapon sound missing - file = " << soundFile << "\033[0m" << std::endl;
       }
     }
+
+    if (weapon.scriptPath.has_value() && !fileExistsFromPackage(weapon.scriptPath.value())){
+      missingFiles = true;
+      std::cout << "\033[31mError: weapon script missing - file = " << weapon.scriptPath.value() << "\033[0m" << std::endl;
+    }
   }
 
   return missingFiles;
@@ -453,6 +470,20 @@ void initWeaponsFromConfig(){
   for (auto& gunFile : gunFiles){
    	auto fileInfo = decomposePath(gunFile);
   	auto weapon = parseWeaponJson(gunFile, fileInfo.filename);
+    if (weapon.scriptPath.has_value()){
+      if (!fileExistsFromPackage(weapon.scriptPath.value())){
+        std::cerr << "Weapon script missing: " << weapon.scriptPath.value()
+                  << " for gun " << weapon.name << std::endl;
+      }else{
+        auto binary = gameapi -> compileToBinary(readFileOrPackage(weapon.scriptPath.value()));
+        if (binary.has_value()){
+          weapon.scriptBinary = std::move(binary.value());
+        }else{
+          std::cerr << "Failed to compile weapon script: " << weapon.scriptPath.value()
+                    << " for gun " << weapon.name << std::endl;
+        }
+      }
+    }
   	weapons[fileInfo.filename] = weapon;
   }
 

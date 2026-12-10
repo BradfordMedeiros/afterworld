@@ -17,6 +17,8 @@ void addInventory(std::unordered_map<objid, Inventory>& scopenameToInventory, ob
         { "fork",  100 },
         { "pistol-ammo", 10 },
         { "fork-ammo", 50 },
+        { "autogun", 1 },
+        { "autogun-ammo", 100 },
         { "electrogun",  100 },
         { "electrogun-ammo", 10000 },
         { "railgun",  1 },

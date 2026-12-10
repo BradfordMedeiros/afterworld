@@ -18,6 +18,24 @@ int getDefaultPlayerIndex();
 
 std::set<objid> entityIdsToEnableForShooting(objid entityId);
 
+std::unordered_map<std::uint64_t, objid> weaponVmOwners;
+
+std::optional<objid> weaponVmScriptOwner(std::uint64_t scriptId){
+  auto found = weaponVmOwners.find(scriptId);
+  if (found == weaponVmOwners.end()){
+    return std::nullopt;
+  }
+  return found->second;
+}
+
+void destroyWeaponScript(GunInstance& weaponValues){
+  if (weaponValues.scriptId.has_value()){
+    gameapi -> destroyScript(weaponValues.scriptId.value());
+    weaponVmOwners.erase(weaponValues.scriptId.value());
+    weaponValues.scriptId = std::nullopt;
+  }
+}
+
 
 std::optional<objid> findChildObjBySuffix(objid id, const char* objName);
 std::optional<objid> findBodyPart(objid entityId, const char* part);
@@ -246,6 +264,10 @@ void ensureGunInstance(GunInstance& _gunInstance, objid parentId, bool createGun
   bool needToDeleteTpsGun =  (_gunInstance.thirdPersonGunId.has_value() && !sameGun) || (_gunInstance.thirdPersonGunId.has_value() && !showThirdPersonGunModel);
   bool needToCreateTpsGun = (!sameGun && showThirdPersonGunModel) || (sameGun && showThirdPersonGunModel && !_gunInstance.thirdPersonGunId.has_value());
 
+  if (!sameGun && _gunInstance.scriptId.has_value()){
+    destroyWeaponScript(_gunInstance);
+  }
+
   if (needToDeleteFpsGun){
     modlog("weapons ensureGunInstance", "deleting weapon instance");
     gameapi -> removeByGroupId(_gunInstance.gunId.value());
@@ -269,6 +291,7 @@ void ensureGunInstance(GunInstance& _gunInstance, objid parentId, bool createGun
     if (!muzzlePointId.has_value()){
       modlog("weapon core", std::string("no muzzle defined for: ") + _gunInstance.desiredGun);
     }
+
   }
 
   if (needToDeleteTpsGun){
@@ -290,6 +313,16 @@ void ensureGunInstance(GunInstance& _gunInstance, objid parentId, bool createGun
     _gunInstance.muzzleId = muzzlePointId;
   }
 
+  if (!_gunInstance.scriptId.has_value() && _gunInstance.gunCore.weaponParams != NULL){
+    auto& weaponParams = *_gunInstance.gunCore.weaponParams;
+    if (weaponParams.scriptBinary.has_value()){
+      _gunInstance.scriptId = gameapi -> startVmFromBinary(weaponParams.scriptBinary.value());
+      if (_gunInstance.gunId.has_value()){
+        weaponVmOwners[_gunInstance.scriptId.value()] = _gunInstance.gunId.value();
+      }
+    }
+  }
+
 }
 
 void changeGunAnimate(GunInstance& weaponValues, std::string gun){
@@ -304,6 +337,8 @@ void changeGunAnimate(GunInstance& weaponValues, std::string gun){
 
 // probably this shouldn't reset the state, just remove objects 
 void removeGun(GunInstance& weaponValues){
+  destroyWeaponScript(weaponValues);
+
   if (weaponValues.gunId.has_value()){
     modlog("weapons core", "remove gun");
     gameapi -> removeByGroupId(weaponValues.gunId.value());

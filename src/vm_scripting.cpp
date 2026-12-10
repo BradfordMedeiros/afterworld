@@ -26,6 +26,9 @@ struct VmTextureRectOptions {
   std::uint64_t textureAddress;
   std::uint32_t opacityBits;
   std::uint32_t reserved;
+  float tint[4];
+  std::uint32_t shaderPresent;
+  std::uint32_t shaderId;
 };
 
 static float vmFloat(std::uint64_t word) {
@@ -141,14 +144,43 @@ std::uint64_t afterworldDispatchVmSyscalls(
     }
 
     std::optional<std::string> texture;
-    if (arguments[5]) {
-      texture = modengine::cvm::detail::readString(guest, arguments[5]);
+    float opacity = 1.f;
+    glm::vec4 tint(1.f, 1.f, 1.f, 1.f);
+    std::optional<ShapeOptions> shapeOptions;
+    if (arguments[5]){
+      VmTextureRectOptions options{};
+      if (!modengine::cvm::readMemory(
+          guest, modengine::cvm::detail::guestAddress(arguments[5]),
+          reinterpret_cast<std::uint8_t*>(&options), sizeof(options))){
+        throw std::runtime_error("invalid VM texture rectangle options pointer");
+      }
+
+      opacity = vmFloat(options.opacityBits);
+      if (!std::isfinite(opacity) || opacity < 0.f || opacity > 1.f){
+        throw std::runtime_error("invalid VM texture rectangle opacity");
+      }
+      if (options.textureAddress){
+        texture = modengine::cvm::detail::readString(guest, options.textureAddress);
+      }
+      for (const float channel : options.tint) {
+        if (!std::isfinite(channel) || channel < 0.f || channel > 1.f) {
+          throw std::runtime_error("invalid VM texture rectangle tint");
+        }
+      }
+      tint = glm::vec4(
+          options.tint[0], options.tint[1], options.tint[2], options.tint[3]);
+      if (options.shaderPresent > 1) {
+        throw std::runtime_error("invalid VM texture rectangle shader option");
+      }
+      if (options.shaderPresent) {
+        shapeOptions = ShapeOptions{.shaderId = options.shaderId};
+      }
     }
 
     gameapi -> drawRect(
         centerX, centerY, width, height, false,
-        glm::vec4(1.f, 1.f, 1.f, 1.f), textureId, true,
-        std::nullopt, texture, std::nullopt);
+        glm::vec4(tint.r, tint.g, tint.b, tint.a * opacity), textureId, true,
+        std::nullopt, texture, shapeOptions);
     return 0;
   }
   case 0x100e: {
@@ -167,40 +199,59 @@ std::uint64_t afterworldDispatchVmSyscalls(
     }
     return 0;
   }
-  case 0x100f: {
-    const auto textureId = static_cast<unsigned int>(arguments[0]);
-    const auto centerX = vmFloat(arguments[1]);
-    const auto centerY = vmFloat(arguments[2]);
-    const auto width = vmFloat(arguments[3]);
-    const auto height = vmFloat(arguments[4]);
-    if (!std::isfinite(centerX) || !std::isfinite(centerY) ||
-        !std::isfinite(width) || !std::isfinite(height) ||
-        width <= 0.f || height <= 0.f) {
-      throw std::runtime_error("invalid VM texture rectangle");
+  case 0x1010: {
+    const auto text = modengine::cvm::detail::readString(guest, arguments[0]);
+    const auto textureId = static_cast<unsigned int>(arguments[1]);
+    const auto left = vmFloat(arguments[2]);
+    const auto top = vmFloat(arguments[3]);
+    const auto fontSize = static_cast<unsigned int>(arguments[4]);
+    if (!std::isfinite(left) || !std::isfinite(top) || fontSize == 0){
+      throw std::runtime_error("invalid VM texture text options");
     }
-
-    VmTextureRectOptions options{};
-    if (!modengine::cvm::readMemory(
-            guest, modengine::cvm::detail::guestAddress(arguments[5]),
-            reinterpret_cast<std::uint8_t*>(&options), sizeof(options))) {
-      throw std::runtime_error("invalid VM texture rectangle options pointer");
+    std::optional<glm::vec4> tint;
+    if (arguments[5]){
+      struct VmTextureTextTint {
+        float r;
+        float g;
+        float b;
+        float a;
+      } tintValue{};
+      if (!modengine::cvm::readMemory(
+          guest, modengine::cvm::detail::guestAddress(arguments[5]),
+          reinterpret_cast<std::uint8_t*>(&tintValue), sizeof(tintValue))){
+        throw std::runtime_error("invalid VM texture text tint pointer");
+      }
+      if (!std::isfinite(tintValue.r) || !std::isfinite(tintValue.g) ||
+          !std::isfinite(tintValue.b) || !std::isfinite(tintValue.a) ||
+          tintValue.r < 0.f || tintValue.r > 1.f ||
+          tintValue.g < 0.f || tintValue.g > 1.f ||
+          tintValue.b < 0.f || tintValue.b > 1.f ||
+          tintValue.a < 0.f || tintValue.a > 1.f){
+        throw std::runtime_error("invalid VM texture text tint");
+      }
+      tint = glm::vec4(tintValue.r, tintValue.g, tintValue.b, tintValue.a);
     }
-
-    const auto opacity = vmFloat(options.opacityBits);
-    if (!std::isfinite(opacity) || opacity < 0.f || opacity > 1.f) {
-      throw std::runtime_error("invalid VM texture rectangle opacity");
-    }
-
-    std::optional<std::string> texture;
-    if (options.textureAddress) {
-      texture = modengine::cvm::detail::readString(guest, options.textureAddress);
-    }
-
-    gameapi -> drawRect(
-        centerX, centerY, width, height, false,
-        glm::vec4(1.f, 1.f, 1.f, opacity), textureId, true,
-        std::nullopt, texture, std::nullopt);
+    gameapi -> drawText(
+        text, left, top, fontSize, false, tint, textureId, false,
+        std::nullopt, std::nullopt, std::nullopt, std::nullopt);
     return 0;
+  }
+  case 0x1011: {
+    const auto objectId = modengine::cvm::detail::readInt32(arguments[0]);
+    const auto suffix = modengine::cvm::detail::readString(guest, arguments[1]);
+    return modengine::cvm::detail::writeResult(
+        guest, findChildObjBySuffix(objectId, suffix.c_str()), arguments[5]);
+  }
+  case 0x1012: {
+    const auto name = modengine::cvm::detail::readString(guest, arguments[0]);
+    const auto directory =
+        modengine::cvm::detail::readString(guest, arguments[1]);
+    const auto shader = gameapi->loadShader(name, directory);
+    if (shader == nullptr) {
+      return 0;
+    }
+    return modengine::cvm::detail::writeResult(
+        guest, std::optional<unsigned int>(*shader), arguments[5]);
   }
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");

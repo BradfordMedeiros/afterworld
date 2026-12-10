@@ -5,7 +5,12 @@ static const char *gridTexture = "./res/textures/blacktop.jpg";
 
 static void drawRect(unsigned int target, float x, float y, float width,
                      float height, const char *texture) {
-  game_drawTextureRect(target, x, y, width, height, texture);
+  const mod_texture_rect_options options = {
+      .texture = texture,
+      .opacity = 1.0f,
+      .tint = {1.0f, 1.0f, 1.0f, 1.0f},
+  };
+  game_drawTextureRect(target, x, y, width, height, &options);
 }
 
 static void drawWhiteboard(unsigned int target) {
@@ -26,16 +31,6 @@ static void drawWhiteboard(unsigned int target) {
   for (int i = 0; i < 3; ++i) {
     drawRect(target, 0.0f, rows[i], 1.5f, 0.02f, gridTexture);
   }
-}
-
-static void preloadTexture(int sceneId, const char *objectName,  const char *textureName) {
-  mod_vec3 position = {10000.0f, -10000.0f, 10000.0f};
-  mod_attribute attributes[2];
-  mod_attr_string(&attributes[0], "texture", textureName);
-  mod_attr_vec3(&attributes[1], "position", &position);
-
-  mod_optional_int placeholder;
-  mod_makeObject(&placeholder, sceneId, objectName, attributes, 2);
 }
 
 static void clearWhileLookingAt(unsigned int target, int clearButton) {
@@ -65,9 +60,9 @@ static void drawWhilePressed(unsigned int target, int board) {
     const mod_texture_rect_options markerOptions = {
         .texture = gridTexture,
         .opacity = 0.5f,
+        .tint = {1.0f, 1.0f, 1.0f, 1.0f},
     };
-    game_drawTextureRectOpacity(target, x, y, 0.06f, 0.06f,
-                                &markerOptions);
+    game_drawTextureRect(target, x, y, 0.06f, 0.06f, &markerOptions);
 
     modprint("whiteboard: drawing onto the whiteboard u=%f v=%f  x=%f =%f\n", hit.u, hit.v, x, y);
 
@@ -84,23 +79,23 @@ int main(void) {
 
   const int sceneId = mod_listSceneId(owner.value);
   mod_optional_int board;
-  mod_getGameObjectByName(&board, "mesh-474732043/board", sceneId);
+  game_findChildObjBySuffix(&board, owner.value, "board");
   if (!board.present) {
-    modprint("whiteboard: could not find board submodel in scene %d\n", sceneId);
+    modprint("whiteboard: could not find board submodel\n");
     return 1;
   }
   mod_optional_int clearButton;
-  mod_getGameObjectByName(&clearButton, "mesh-474732043/clear", sceneId);
+  game_findChildObjBySuffix(&clearButton, owner.value, "clear");
   if (!clearButton.present) {
-    modprint("whiteboard: could not find clear submodel in scene %d\n", sceneId);
+    modprint("whiteboard: could not find clear submodel\n");
     return 1;
   }
 
   const char *textureName = "cvm-city-whiteboard";
   const unsigned int textureId = game_createTexture(textureName, 1000, 1000);
 
-  preloadTexture(sceneId, "cvm-whiteboard-white-source", whiteTexture);
-  preloadTexture(sceneId, "cvm-whiteboard-grid-source", gridTexture);
+  game_preloadTexture(sceneId, "cvm-whiteboard-white-source", whiteTexture);
+  game_preloadTexture(sceneId, "cvm-whiteboard-grid-source", gridTexture);
 
   mod_attribute texture;
   mod_attr_string(&texture, "texture", textureName);

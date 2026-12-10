@@ -1,0 +1,68 @@
+{
+    "firingRate": 100.0,
+    "canHold": false,
+    "isIronsight": true,
+    "isZoom": false,
+    "zoomAmount": 4.0,
+    "isRaycast": false,
+    "minBloom": 0.0,
+    "totalBloom": 0.0,
+    "bloomLength": 1.0,
+    "totalAmmo": 100,
+    "recoilLength": 0.10000000149011612,
+    "recoilPitchRadians": -0.20000000298023225,
+    "recoilTranslate": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "recoilZoomTranslate": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "initialGunPos": [
+        0.5,
+        -0.6499999761581421,
+        -0.75
+    ],
+    "gunrotation": [
+        1.0,
+        0.0,
+        0.30000001192092898,
+        -11.899999618530274
+    ],
+    "ironsightOffset": [
+        0.0,
+        -0.6000000238418579,
+        -0.7200000286102295
+    ],
+    "backOffset": [
+        -0.10000000149011612,
+        0.0,
+        -0.15000000596046449
+    ],
+    "backRotation": [
+        0.5,
+        -2.5999999046325685,
+        -0.5,
+        265.5
+    ],
+    "ironSightAngle": [
+        486.6000061035156,
+        -7.300000190734863,
+        -7.900000095367432,
+        -10.800000190734864
+    ],
+    "scale": [
+        1.0,
+        1.0,
+        1.0
+    ],
+    "soundpath": "fps/guns/shotgun",
+    "modelpath": "../gameresources/build/weapons/nailpistol.gltf",
+    "muzzleParticle": "",
+    "projectileParticle": "",
+    "damage": 20.0,
+    "script": "../afterworld/data/config/fps/guns/autogun/autogun.c"
+}

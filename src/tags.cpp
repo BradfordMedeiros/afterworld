@@ -1,5 +1,6 @@
 #include "./tags.h"
 #include "../../ModEngine/src/package.h"
+#include "./core/weapons/weaponcore.h"
 
 #include <utility>
 
@@ -40,7 +41,7 @@ std::optional<objid> vmScriptOwner(std::uint64_t scriptId){
 			return id;
 		}
 	}
-	return std::nullopt;
+	return weaponVmScriptOwner(scriptId);
 }
 
 

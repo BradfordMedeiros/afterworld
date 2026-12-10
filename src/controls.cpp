@@ -294,6 +294,13 @@ std::vector<HotkeyToMessage> hotkeys = {
 			maybeChangeGunUpdateUi("eyegun");
 		},
 	},
+	HotkeyToMessage {
+		.key = 'G',
+		.action = 1,
+		.fn = []() -> void {
+			maybeChangeGunUpdateUi("autogun");
+		},
+	},
 	// HotkeyToMessage {
 	// 	.key = '9',  
 	// 	.action = 0,

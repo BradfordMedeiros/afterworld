@@ -34,10 +34,12 @@ struct GunInstance {
 
   std::optional<objid> thirdPersonGunId;
   bool thirdPersonGunOnBack = false;
+  std::optional<std::uint64_t> scriptId;
 };
 
 GunCore createGunCoreInstance(std::string gun, objid sceneId);
 std::optional<std::string*> getCurrentGunName(GunInstance& weaponValues);
+std::optional<objid> weaponVmScriptOwner(std::uint64_t scriptId);
 
 struct ThirdPersonWeapon {
   std::function<std::optional<objid>(objid)> getWeaponParentId;

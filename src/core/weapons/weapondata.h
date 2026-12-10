@@ -38,6 +38,8 @@ struct WeaponParams {
   glm::vec3 scale = glm::vec3(1.f, 1.f, 1.f);
   std::string soundpath;
   std::string modelpath;
+  std::optional<std::string> scriptPath;
+  std::optional<std::string> scriptBinary;
 
   std::string muzzleParticleStr;
   std::string projectileParticleStr;

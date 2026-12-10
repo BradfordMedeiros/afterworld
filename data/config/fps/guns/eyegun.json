@@ -1,0 +1,67 @@
+{
+    "firingRate": 50.0,
+    "canHold": false,
+    "isIronsight": true,
+    "isZoom": false,
+    "zoomAmount": 4.0,
+    "isRaycast": false,
+    "minBloom": 0.0,
+    "totalBloom": 0.05000000074505806,
+    "bloomLength": 0.5,
+    "totalAmmo": 20,
+    "recoilLength": 0.20000000298023225,
+    "recoilPitchRadians": 0.0,
+    "recoilTranslate": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "recoilZoomTranslate": [
+        0.0,
+        0.0,
+        0.0
+    ],
+    "initialGunPos": [
+        0.5,
+        -0.25,
+        -0.75
+    ],
+    "gunrotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "ironsightOffset": [
+        0.20000000298023225,
+        -0.0010000000474974514,
+        -0.23000000417232514
+    ],
+    "backOffset": [
+        0.0,
+        0.0,
+        0.25
+    ],
+    "backRotation": [
+        0.0,
+        1.0,
+        0.0,
+        180.0
+    ],
+    "ironSightAngle": [
+        -0.4000000059604645,
+        0.30000001192092898,
+        -0.8999999761581421,
+        0.0
+    ],
+    "scale": [
+        1.0,
+        1.0,
+        1.0
+    ],
+    "soundpath": "fps/guns/electrogun",
+    "modelpath": "../gameresources/build/weapons/eyegun.gltf",
+    "muzzleParticle": "sparks",
+    "projectileParticle": "?greenorb",
+    "damage": 20.0
+}

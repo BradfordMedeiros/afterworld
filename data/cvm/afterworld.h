@@ -13,6 +13,9 @@ typedef struct {
 typedef struct {
   const char *texture;
   float opacity;
+  unsigned int reserved;
+  mod_vec4 tint;
+  mod_optional_uint shader;
 } mod_texture_rect_options;
 
 static unsigned long mod_floatBits(float value) {
@@ -115,21 +118,7 @@ static unsigned int game_createTexture(const char *name, unsigned int width,
 
 static void game_drawTextureRect(unsigned int textureId, float centerX,
                                  float centerY, float width, float height,
-                                 const char *texture) {
-  unsigned long mod_args[6] = {
-      (unsigned long)textureId,
-      mod_floatBits(centerX),
-      mod_floatBits(centerY),
-      mod_floatBits(width),
-      mod_floatBits(height),
-      (unsigned long)texture,
-  };
-  (void)mod_api_call(0x100d, mod_args);
-}
-
-static void game_drawTextureRectOpacity(
-    unsigned int textureId, float centerX, float centerY, float width,
-    float height, const mod_texture_rect_options *options) {
+                                 const mod_texture_rect_options *options) {
   unsigned long mod_args[6] = {
       (unsigned long)textureId,
       mod_floatBits(centerX),
@@ -138,12 +127,60 @@ static void game_drawTextureRectOpacity(
       mod_floatBits(height),
       (unsigned long)options,
   };
-  (void)mod_api_call(0x100f, mod_args);
+  (void)mod_api_call(0x100d, mod_args);
+}
+
+static void game_drawTextureText(unsigned int textureId, const char *text,
+                                  float left, float top, unsigned int font_size,
+                                  const mod_vec4 *tint) {
+  unsigned long mod_args[6] = {
+      (unsigned long)text,
+      (unsigned long)textureId,
+      mod_floatBits(left),
+      mod_floatBits(top),
+      (unsigned long)font_size,
+      (unsigned long)tint,
+  };
+  (void)mod_api_call(0x1010, mod_args);
+}
+
+static void game_findChildObjBySuffix(mod_optional_int *mod_result,
+                                      int object_id, const char *suffix) {
+  unsigned long mod_args[6] = {
+      (unsigned long)(unsigned int)object_id,
+      (unsigned long)suffix,
+  };
+  unsigned long mod_word = mod_api_call(0x1011, mod_args);
+  mod_result->present = (int)(mod_word & 1);
+  mod_result->value = (int)(unsigned int)(mod_word >> 1);
+}
+
+static void game_loadShader(mod_optional_uint *mod_result, const char *name,
+                            const char *directory) {
+  unsigned long mod_args[6] = {
+      (unsigned long)name,
+      (unsigned long)directory,
+  };
+  unsigned long mod_word = mod_api_call(0x1012, mod_args);
+  mod_result->present = (int)(mod_word & 1);
+  mod_result->value = (unsigned int)(mod_word >> 1);
 }
 
 static void game_getLookAtTextureHit(mod_texture_hit *result) {
   unsigned long mod_args[6] = {(unsigned long)result};
   (void)mod_api_call(0x100e, mod_args);
+}
+
+////////// Extra convenience utilties
+// Eg not calling through the ABI
+static void game_preloadTexture(int sceneId, const char *objectName, const char *textureName) {
+  mod_vec3 position = {10000.0f, -10000.0f, 10000.0f};
+  mod_attribute attributes[2];
+  mod_attr_string(&attributes[0], "texture", textureName);
+  mod_attr_vec3(&attributes[1], "position", &position);
+
+  mod_optional_int placeholder;
+  mod_makeObject(&placeholder, sceneId, objectName, attributes, 2);
 }
 
 #endif
