@@ -649,7 +649,7 @@ std::vector<RawLevelData> getRawLevelData(){
       }
       if (data.find("script") != data.end()){
         auto scriptPtr = std::get_if<std::string>(&data.at("script"));
-        scriptPath = filePathData.dirPath + "/" + *scriptPtr;
+        scriptPath = *scriptPtr;
       }
       if (data.find("weather") != data.end()){
         auto weatherPtr = std::get_if<std::string>(&data.at("weather"));
