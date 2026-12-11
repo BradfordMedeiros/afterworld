@@ -125,7 +125,7 @@ WeaponEntityState& getWeaponState(Weapons& weapons, objid id){
 }
 
 
-WeaponsUiUpdate onWeaponsFrameEntity(WeaponEntityState& weaponState, objid inventory, objid playerId, glm::vec2 lookVelocity, glm::vec3 playerVelocity, bool showFpsGun, bool showThirdPersonGun, std::function<objid(objid)> getWeaponParentId, ThirdPersonWeapon thirdPersonWeapon, FiringTransform& fireTransform, bool isActivePlayer, bool isPlayerAlive){
+WeaponsUiUpdate onWeaponsFrameEntity(WeaponEntityState& weaponState, std::optional<objid> inventory, objid playerId, glm::vec2 lookVelocity, glm::vec3 playerVelocity, bool showFpsGun, bool showThirdPersonGun, std::function<objid(objid)> getWeaponParentId, ThirdPersonWeapon thirdPersonWeapon, FiringTransform& fireTransform, bool isActivePlayer, bool isPlayerAlive){
   ensureGunInstance(weaponState.weaponValues, playerId, showFpsGun, showThirdPersonGun, getWeaponParentId, thirdPersonWeapon);
 
   if (weaponState.activate){
@@ -191,7 +191,10 @@ WeaponsUiUpdate onWeaponsFrameEntity(WeaponEntityState& weaponState, objid inven
   weaponState.holdToggle = HOLD_TOGGLE_NONE;
 
   auto isInShootingMode = isEntityInShootingMode(playerId);
-  auto gunFireInfo = fireGunAndVisualize(weaponState.weaponValues.gunCore, weaponState.isHoldingFire && isPlayerAlive, weaponState.fireOnce && isPlayerAlive, weaponState.weaponValues.gunId, weaponState.weaponValues.muzzleId, playerId, inventory, fireTransform, isInShootingMode);
+  GunFireInfo gunFireInfo { .didFire = false, .bloomAmount = std::nullopt };
+  if (inventory.has_value()){
+    gunFireInfo = fireGunAndVisualize(weaponState.weaponValues.gunCore, weaponState.isHoldingFire && isPlayerAlive, weaponState.fireOnce && isPlayerAlive, weaponState.weaponValues.gunId, weaponState.weaponValues.muzzleId, playerId, inventory.value(), fireTransform, isInShootingMode);
+  }
 
   weaponState.fireOnce = false;
   swayGun(weaponState.weaponValues, weaponState.isGunZoomed, playerId, lookVelocity, playerVelocity);
@@ -208,7 +211,7 @@ WeaponsUiUpdate onWeaponsFrameEntity(WeaponEntityState& weaponState, objid inven
     }
   }
 
-  if (!getCurrentGunName(weaponState).has_value()){
+  if (!getCurrentGunName(weaponState).has_value() || !inventory.has_value()){
     return WeaponsUiUpdate { 
       .ammoInfo = std::nullopt, 
       .showActivateUi = showActivateUi,
@@ -219,7 +222,7 @@ WeaponsUiUpdate onWeaponsFrameEntity(WeaponEntityState& weaponState, objid inven
     };
   }
   return WeaponsUiUpdate {
-    .ammoInfo = currentAmmoInfo(weaponState, inventory),
+    .ammoInfo = currentAmmoInfo(weaponState, inventory.value()),
     .showActivateUi = showActivateUi,
     .bloomAmount = gunFireInfo.bloomAmount,
     .currentGunName = getCurrentGunName(weaponState),

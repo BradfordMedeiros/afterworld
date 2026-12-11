@@ -253,6 +253,49 @@ std::uint64_t afterworldDispatchVmSyscalls(
     return modengine::cvm::detail::writeResult(
         guest, std::optional<unsigned int>(*shader), arguments[5]);
   }
+  case 0x1013: {
+    if (arguments[0] > 1) return 0;
+    std::optional<objid> owner;
+    if (arguments[0]){
+      owner = modengine::cvm::detail::readInt32(arguments[1]);
+      if (!gameapi->gameobjExists(owner.value()) || inventoryForEntity(owner.value()).has_value()){
+        return 0;
+      }
+    }
+    std::optional<std::string> name;
+    if (arguments[2]){
+      name = modengine::cvm::detail::readString(guest, arguments[2]);
+      if (inventoryForName(name.value()).has_value()){
+        return 0;
+      }
+    }
+    return modengine::cvm::detail::writeResult(
+        guest, std::optional<objid>(addInventory(owner, name)), arguments[5]);
+  }
+  case 0x1014: {
+    const auto inventory = modengine::cvm::detail::readInt32(arguments[0]);
+    if (!inventoryExists(inventory)) return 0;
+    removeInventory(inventory);
+    return 1;
+  }
+  case 0x1015:
+    return modengine::cvm::detail::writeResult(
+        guest, inventoryForName(modengine::cvm::detail::readString(guest, arguments[0])), arguments[5]);
+  case 0x1016:
+    return modengine::cvm::detail::writeResult(
+        guest, inventoryForEntity(modengine::cvm::detail::readInt32(arguments[0])), arguments[5]);
+  case 0x1017: {
+    const auto inventory = modengine::cvm::detail::readInt32(arguments[0]);
+    const auto item = modengine::cvm::detail::readString(guest, arguments[1]);
+    return modengine::cvm::detail::writeResult(
+        guest, tryCurrentItemCount(inventory, item), arguments[5]);
+  }
+  case 0x1018: {
+    const auto inventory = modengine::cvm::detail::readInt32(arguments[0]);
+    const auto item = modengine::cvm::detail::readString(guest, arguments[1]);
+    const auto count = modengine::cvm::detail::readInt32(arguments[2]);
+    return tryUpdateItemCount(inventory, item, count) ? 1 : 0;
+  }
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");
   }

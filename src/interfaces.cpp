@@ -1,4 +1,5 @@
 #include "./interfaces.h"
+#include "./core/inventory.h"
 
 extern CustomApiBindings* gameapi;
 
@@ -48,7 +49,10 @@ AIInterface aiInterface {
     fireGun(weapons, agentId);
   },
   .changeGun = [](objid agentId, const char* gun) -> void {
-    maybeChangeGun(getWeaponState(weapons, agentId), gun,  agentId /*inventory */);
+    auto inventory = inventoryForEntity(agentId);
+    if (inventory.has_value()){
+      maybeChangeGun(getWeaponState(weapons, agentId), gun, inventory.value());
+    }
   },
   .changeTraits = [](objid agentId, const char* profile) -> void {
     changeMovementEntityType(movementEntities, agentId, profile);

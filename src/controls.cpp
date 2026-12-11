@@ -1,4 +1,5 @@
 #include "./controls.h"
+#include "./core/inventory.h"
 
 extern CustomApiBindings* gameapi;
 extern Weapons weapons;
@@ -100,7 +101,10 @@ struct HotkeyToMessage {
 void maybeChangeGunUpdateUi(const char* gun){
 	auto playerId = getPlayerId(getDefaultPlayerIndex());
 	if (playerId.has_value() && !entityInVehicle(playerId.value())){
-		maybeChangeGun(getWeaponState(weapons, playerId.value()), gun,  getPlayerId(getDefaultPlayerIndex()).value());
+		auto inventory = inventoryForEntity(playerId.value());
+		if (inventory.has_value()){
+			maybeChangeGun(getWeaponState(weapons, playerId.value()), gun, inventory.value());
+		}
 	}
 }
 

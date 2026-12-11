@@ -4,12 +4,29 @@ extern CustomApiBindings* gameapi;
 
 extern std::unordered_map<objid, Inventory> scopenameToInventory;     // static-state extern
 
+static std::unordered_map<objid, objid> entityInventories;
+static std::unordered_map<std::string, objid> namedInventories;
+static std::int64_t nextInventoryId = 1;
+
 const int INFINITE_ITEM_COUNT = 9999;
-void addInventory(std::unordered_map<objid, Inventory>& scopenameToInventory, objid id){
+objid addInventory(std::optional<objid> owner, std::optional<std::string> name){
+  if (owner.has_value()){
+    auto existing = entityInventories.find(owner.value());
+    if (existing != entityInventories.end()){
+      modassert(false, "inventory already exists for entity");
+      return existing->second;
+    }
+  }
+  if (name.has_value()){
+    auto existing = namedInventories.find(name.value());
+    if (existing != namedInventories.end()){
+      modassert(false, "inventory already exists for name");
+      return existing->second;
+    }
+  }
+  objid id = static_cast<objid>(nextInventoryId++);
   modlog("add inventory added id:", std::to_string(id));
-  modassert(scopenameToInventory.find(id) == scopenameToInventory.end(), "inventory already exists");
-  scopenameToInventory[id] = {
-    Inventory {
+  scopenameToInventory.emplace(id, Inventory {
       .infinite = true,
       .items = {
         { "gold",  100 },
@@ -27,24 +44,64 @@ void addInventory(std::unordered_map<objid, Inventory>& scopenameToInventory, ob
         { "eyegun-ammo", 20 },
         { "sniper",  1 },
         { "sniper-ammo", 10 },
-      }
-    }
-  };
+      },
+      .owner = owner,
+      .name = name,
+    });
+  if (owner.has_value()){
+    entityInventories.emplace(owner.value(), id);
+  }
+  if (name.has_value()){
+    namedInventories.emplace(name.value(), id);
+  }
+  return id;
 }
-void removeInventory(std::unordered_map<objid, Inventory>& scopenameToInventory, objid id){
-  if (scopenameToInventory.find(id) != scopenameToInventory.end()){
+
+objid addInventory(const std::string& name){
+  return addInventory(std::nullopt, name);
+}
+
+std::optional<objid> inventoryForEntity(objid entity){
+  auto found = entityInventories.find(entity);
+  if (found == entityInventories.end()){
+    return std::nullopt;
+  }
+  return found->second;
+}
+
+std::optional<objid> inventoryForName(const std::string& name){
+  auto found = namedInventories.find(name);
+  if (found == namedInventories.end()){
+    return std::nullopt;
+  }
+  return found->second;
+}
+
+bool inventoryExists(objid inventory){
+  return scopenameToInventory.find(inventory) != scopenameToInventory.end();
+}
+
+void removeInventory(objid id){
+  auto found = scopenameToInventory.find(id);
+  if (found != scopenameToInventory.end()){
     modlog("remove inventory added id:", std::to_string(id));
-    scopenameToInventory.erase(id);
+    if (found->second.owner.has_value()){
+      entityInventories.erase(found->second.owner.value());
+    }
+    if (found->second.name.has_value()){
+      namedInventories.erase(found->second.name.value());
+    }
+    scopenameToInventory.erase(found);
   }
 }
 
-void setInventoryInfinite(std::unordered_map<objid, Inventory>& scopenameToInventory, objid inventory, bool infinite){
+void setInventoryInfinite(objid inventory, bool infinite){
   modassert(scopenameToInventory.find(inventory) != scopenameToInventory.end(), std::string("setInventoryInfinite inventory does not exist: ") + std::to_string(inventory));
   scopenameToInventory.at(inventory).infinite = infinite;
 }
 
 
-int currentItemCount(std::unordered_map<objid, Inventory>& scopenameToInventory, objid inventory, std::string name){
+int currentItemCount(objid inventory, std::string name){
   modassert(scopenameToInventory.find(inventory) != scopenameToInventory.end(), "currentItemCount inventory does not exist");
   Inventory& inven = scopenameToInventory.at(inventory);
   if (inven.infinite){
@@ -53,9 +110,33 @@ int currentItemCount(std::unordered_map<objid, Inventory>& scopenameToInventory,
   return inven.items.at(name);
 }
 
-void updateItemCount(std::unordered_map<objid, Inventory>& scopenameToInventory, objid inventory, std::string name, int count){
+void updateItemCount(objid inventory, std::string name, int count){
   modassert(scopenameToInventory.find(inventory) != scopenameToInventory.end(), "updateItemCount inventory does not exist");
   scopenameToInventory.at(inventory).items[name] = count;
+}
+
+std::optional<int> tryCurrentItemCount(objid inventory, const std::string& name){
+  auto found = scopenameToInventory.find(inventory);
+  if (found == scopenameToInventory.end()){
+    return std::nullopt;
+  }
+  if (found->second.infinite){
+    return INFINITE_ITEM_COUNT;
+  }
+  auto item = found->second.items.find(name);
+  if (item == found->second.items.end()){
+    return std::nullopt;
+  }
+  return item->second;
+}
+
+bool tryUpdateItemCount(objid inventory, const std::string& name, int count){
+  auto found = scopenameToInventory.find(inventory);
+  if (found == scopenameToInventory.end()){
+    return false;
+  }
+  found->second.items[name] = count;
+  return true;
 }
 
 
@@ -83,11 +164,11 @@ int ammoForGun(objid inventory, std::string& gun){
   if (inven.infinite){
     return INFINITE_ITEM_COUNT;
   }
-  return static_cast<int>(inven.items.at(ammoName));
+  return inven.items.at(ammoName);
 }
 
 void setGunAmmo(objid inventory, std::string gun, int currentAmmo){
-  updateItemCount(scopenameToInventory, inventory, ammoNameForGun(gun), currentAmmo);
+  updateItemCount(inventory, ammoNameForGun(gun), currentAmmo);
 }
 
 
@@ -100,7 +181,10 @@ bool isPickup(objid id){
   return playerAttr.has_value();
 }
 void tryPickupItem(objid gameObjId, objid playerId){
-  objid inventory = playerId;
+  auto inventory = inventoryForEntity(playerId);
+  if (!inventory.has_value()){
+    return;
+  }
 
   auto objAttr = getAttrHandle(gameObjId);
   auto pickup = getStrAttr(objAttr, "pickup");
@@ -111,9 +195,9 @@ void tryPickupItem(objid gameObjId, objid playerId){
     auto pickupRemove = getStrAttr(objAttr, "pickup-remove");
     auto quantityAmount = pickupQuantity.has_value() ? pickupQuantity.value() : 1.f;
 
-    auto oldItemCount = currentItemCount(scopenameToInventory, inventory, pickup.value());
-    auto newItemCount = (pickupType.has_value() && pickupType.value() == "replace") ? quantityAmount : (oldItemCount + quantityAmount);
-    updateItemCount(scopenameToInventory, inventory, pickup.value(), newItemCount);
+    auto oldItemCount = currentItemCount(inventory.value(), pickup.value());
+    int newItemCount = static_cast<int>((pickupType.has_value() && pickupType.value() == "replace") ? quantityAmount : (oldItemCount + quantityAmount));
+    updateItemCount(inventory.value(), pickup.value(), newItemCount);
 
     if (!pickupRemove.has_value()){
       gameapi -> removeByGroupId(gameObjId);
@@ -127,7 +211,7 @@ void tryPickupItem(objid gameObjId, objid playerId){
       ItemAcquiredMessage itemAcquiredMessage {
         .targetId = playerId,
         .itemId = gameObjId,
-        .amount = static_cast<int>(newItemCount),
+        .amount = newItemCount,
       };
       gameapi -> sendNotifyMessage(pickupTrigger.value(), itemAcquiredMessage);
     }

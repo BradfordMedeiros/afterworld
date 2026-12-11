@@ -9,7 +9,6 @@ extern AiData aiData;
 extern StateController animationController;
 
 extern std::unordered_map<objid, ControllableEntity> controllableEntities;
-extern std::unordered_map<objid, Inventory> scopenameToInventory;
 extern MovementEntityData movementEntities;
 
 extern int mainPlayerControl;
@@ -40,7 +39,7 @@ void onAddEntity(objid idAdded){
   }
 
   if (shouldAddWeapon){
-	  addInventory(scopenameToInventory, idAdded);
+	  addInventory(idAdded);
 	  addWeaponId(weapons, idAdded);
     createHitbox(idAdded);
   }
@@ -72,7 +71,10 @@ void onRemoveEntity(objid idRemoved){
   maybeRemoveMovementEntity(movement, movementEntities, idRemoved);
   maybeRemoveAiAgent(aiData, idRemoved);
   removeWeaponId(weapons, idRemoved);
-  removeInventory(scopenameToInventory, idRemoved);
+  auto inventory = inventoryForEntity(idRemoved);
+  if (inventory.has_value()){
+    removeInventory(inventory.value());
+  }
 	removeEntityController(animationController, idRemoved);
   controllableEntities.erase(idRemoved);
 
@@ -419,7 +421,10 @@ std::optional<int> getEntityZoomAmount(objid id){
 }
 
 void deliverEntityAmmo(objid id, int ammoAmount){
-  deliverAmmoToCurrentGun(getWeaponState(weapons, id), ammoAmount, id);
+  auto inventory = inventoryForEntity(id);
+  if (inventory.has_value()){
+    deliverAmmoToCurrentGun(getWeaponState(weapons, id), ammoAmount, inventory.value());
+  }
 }
 
 glm::vec3 getEntityVelocity(objid id){
@@ -770,7 +775,7 @@ WeaponEntityData getWeaponEntityData(objid entityId){
 	}
 
   return WeaponEntityData {
-    .inventory = entityId,
+    .inventory = inventoryForEntity(entityId),
     .lookVelocity = lookVelocity,
     .velocity = movementEntity.movementState.velocity,
     .thirdPersonMode = isEntityInThirdPerson(entityId),

@@ -49,7 +49,7 @@ struct WeaponsUiUpdate {
 };
 
 struct WeaponEntityData {
-  objid inventory;
+  std::optional<objid> inventory;
   glm::vec2 lookVelocity;
   glm::vec3 velocity;
   bool thirdPersonMode;

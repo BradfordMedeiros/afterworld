@@ -435,6 +435,14 @@ void renderInventory(bool includePanel){
   for (auto& [id, inventory] : scopenameToInventory){
     ImGui::Text(std::to_string(id).c_str());
     ImGui::SameLine();
+    if (inventory.name.has_value()){
+      ImGui::Text("name: %s", inventory.name->c_str());
+      ImGui::SameLine();
+    }
+    if (inventory.owner.has_value()){
+      ImGui::Text("entity: %d", inventory.owner.value());
+      ImGui::SameLine();
+    }
     ImGui::Text(inventory.infinite ? "infinite" : "");
     ImGui::Indent();
     for (auto& [item, _] : inventory.items){

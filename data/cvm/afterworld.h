@@ -171,6 +171,54 @@ static void game_getLookAtTextureHit(mod_texture_hit *result) {
   (void)mod_api_call(0x100e, mod_args);
 }
 
+// owner.present = 0 and a null name create a standalone unnamed inventory.
+static void game_createInventory(mod_optional_int *result, mod_optional_int owner,
+                                 const char *name) {
+  unsigned long args[6] = {
+      (unsigned long)(unsigned int)owner.present,
+      (unsigned long)(unsigned int)(owner.present == 1 ? owner.value : 0),
+      (unsigned long)name,
+  };
+  unsigned long word = mod_api_call(0x1013, args);
+  result->present = (int)(word & 1);
+  result->value = (int)(unsigned int)(word >> 1);
+}
+
+static int game_removeInventory(int inventory) {
+  unsigned long args[6] = {(unsigned long)(unsigned int)inventory};
+  return (int)mod_api_call(0x1014, args);
+}
+
+static void game_getInventoryByName(mod_optional_int *result, const char *name) {
+  unsigned long args[6] = {(unsigned long)name};
+  unsigned long word = mod_api_call(0x1015, args);
+  result->present = (int)(word & 1);
+  result->value = (int)(unsigned int)(word >> 1);
+}
+
+static void game_getInventoryByEntity(mod_optional_int *result, int entity) {
+  unsigned long args[6] = {(unsigned long)(unsigned int)entity};
+  unsigned long word = mod_api_call(0x1016, args);
+  result->present = (int)(word & 1);
+  result->value = (int)(unsigned int)(word >> 1);
+}
+
+static void game_getInventoryItemCount(mod_optional_int *result, int inventory,
+                                       const char *item) {
+  unsigned long args[6] = {(unsigned long)(unsigned int)inventory,
+                           (unsigned long)item};
+  unsigned long word = mod_api_call(0x1017, args);
+  result->present = (int)(word & 1);
+  result->value = (int)(unsigned int)(word >> 1);
+}
+
+static int game_setInventoryItemCount(int inventory, const char *item, int count) {
+  unsigned long args[6] = {(unsigned long)(unsigned int)inventory,
+                           (unsigned long)item,
+                           (unsigned long)(unsigned int)count};
+  return (int)mod_api_call(0x1018, args);
+}
+
 ////////// Extra convenience utilties
 // Eg not calling through the ABI
 static void game_preloadTexture(int sceneId, const char *objectName, const char *textureName) {
