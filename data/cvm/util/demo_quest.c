@@ -2,25 +2,27 @@
 #include <modengine_util.h>
 
 int main(void) {
-	double time = mod_timeSeconds(1);
 
-	int counter = 0;
+	modprint("demo quest: started\n");
+
+	const char* values[] = {
+		"one",
+		"two",
+		"three"
+	};	
+	int numStrings = 3;
+
+	mod_waitForEvent("testbuttonevent");
+	modprint("button door was opened\n");
+
 	while(1){
-		double currentTime = mod_timeSeconds(1);
-		if (currentTime - time > 2){
-			time = currentTime;
-			modprint("demo quest\n");
 
-			counter++;
-			char buffer[64];
-
-			float someValue = 123.4;
-			snprintf(buffer, sizeof(buffer), "alert: %i, value = %f", counter, time);
-
-			modprint("format is: %s", buffer);
-
-			//mod_alert(buffer);
+		for (int i = 0; i < numStrings; i++){
+			mod_alert(values[i]);
+			mod_waitForSeconds(1, 1);
 		}
+
+
 
 	}
 	return 0;
