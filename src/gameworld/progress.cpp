@@ -10,29 +10,6 @@ std::vector<Playlist> playlists;   // TODO STATIC
 std::set<std::string> stagedCrystals; // TODO STATIC
 
 
-LevelConditionData levelConditionData{};
-
-LevelConditionData getConditionData(){
-  auto triggers = getSaveVectorValue("condition", "triggers");
-  levelConditionData.triggers = triggers;
-  return levelConditionData;
-}
-
-void saveConditions(LevelConditionData data){
-    levelConditionData = data;
-
-    std::unordered_map<std::string, JsonType> values;
-
-    std::vector<std::string> strValues;
-    for (auto& trigger : data.triggers){
-      strValues.push_back(trigger);
-    }
-
-    values["triggers"] = strValues;
-    persistSaveMap("condition", values);
-}
-
-
 Playlist parsePlaylist(std::string filepath){
   Playlist playlist{};
 
@@ -481,10 +458,6 @@ void resetProgress(){
   for (auto& [_, levelProgress] : levelToLevelProgress){
     levelProgresses.push_back(levelProgress);
   }
-
-  // 
-  levelConditionData = LevelConditionData{};
-  saveConditions(levelConditionData);
 
   saveLevelProgress();
 }

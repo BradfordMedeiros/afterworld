@@ -1186,12 +1186,6 @@ GameTypeInfo getBallMode(){
 				auto info = getPlaylistProgressInfo();
 				std::cout << "ball mode: set gem: " << info.gemCount << std::endl;
 				setInteractCount(info.gemCount);
-
-				auto condition = getConditionData();
-				for (auto& trigger : condition.triggers){
-					handleTriggerValuesEnd(trigger);
-				}
-
 			}
 
 	  	auto pos = gameapi -> getGameObjectPos(modeOptions.ballId, true, "[gamelogic] get ball position for start");

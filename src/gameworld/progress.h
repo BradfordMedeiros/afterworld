@@ -84,14 +84,6 @@ struct LevelProgressInfo {
 LevelProgressInfo getLevelProgressInfo(std::string currentWorld, std::string level);
 
 
-
-struct LevelConditionData {
-  std::vector<std::string> triggers;
-};
-LevelConditionData getConditionData();
-void saveConditions(LevelConditionData levelConditionData);
-
-
 struct RawLevelData {
   std::string name;
   std::string world;

@@ -87,11 +87,6 @@ void handleTriggerValues(std::string triggerZone, std::optional<int> triggerValu
   triggerColor(triggerZone);
 }
 
-void handleTriggerValuesEnd(std::string triggerZone){
-  triggerMovementEnd(triggerZone);
-  triggerColor(triggerZone);
-}
-
 
 void handleTriggerZone(int32_t obj1, int32_t obj2){
   if (isControlledVehicle(obj1)){
