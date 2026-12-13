@@ -1,0 +1,4 @@
+{
+  "name": "Demo Quest",
+  "script": "demo_quest.c"
+}

@@ -13,6 +13,7 @@
 #include "./gamecontrol/entity.h"
 #include "./gameworld/progress.h"
 #include "./gameworld/weather.h"
+#include "./gameworld/quest.h"
 #include "./ai/scene_ai.h"
 #include "./resources/sound.h"
 #include "../../ModEngine/src/scene/objtypes/sound/midi/midi.h"

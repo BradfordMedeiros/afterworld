@@ -14,6 +14,7 @@ std::unordered_map<objid, HitPoints> hitpoints = {};
 std::unordered_map<objid, ControllableEntity> controllableEntities;
 std::unordered_map<objid, Inventory> scopenameToInventory;
 std::vector<LevelProgress> levelProgresses;
+std::vector<Quest> quests;
 std::unordered_map<objid, glm::vec3> impulses;
 std::set<objid> objectsInKillplane;
 std::unordered_map<objid, std::set<objid>> triggerZoneIdToElements;
@@ -931,6 +932,7 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     dragSelect = std::nullopt;
 
     levelProgresses = loadLevelProgress();
+    quests = loadQuests();
 
     auto args = gameapi -> getArgs();
     if (args.find("dragselect") != args.end()){

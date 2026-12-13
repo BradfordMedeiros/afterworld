@@ -467,10 +467,12 @@ void debugOnKey(int key, int scancode, int action, int mods){
   //}
 
 
-  if (key == 'U'){
-  	auto binaryProgram = gameapi -> compileToBinary(readFileOrPackage("../afterworld/data/cvm/util/demo_quest.c"));
-  	modassert(binaryProgram.has_value(), "could not compile quest binary");
-  	gameapi -> startVmFromBinary(binaryProgram.value());
+  if (key == 'U' && action == 1){
+  	//auto binaryProgram = gameapi -> compileToBinary(readFileOrPackage("../afterworld/data/cvm/util/demo_quest.c"));
+  	//modassert(binaryProgram.has_value(), "could not compile quest binary");
+  	//gameapi -> startVmFromBinary(binaryProgram.value());
+
+		startQuest("demo_quest");
 
   }
 
