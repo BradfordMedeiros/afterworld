@@ -376,6 +376,9 @@ void initImGuiGameUi(){
       registerWidget("Fur Shell", "widgets", [](bool includePanel, std::optional<objid> objectToDetail, std::optional<objid> sceneId) -> void {
           renderFurShellPanel(includePanel);
       });
+      registerWidget("Achievements", "system", [](bool includePanel, std::optional<objid> objectToDetail, std::optional<objid> sceneId) -> void {
+          renderAchievementsPanel(includePanel);
+      });
     }
 
     // Fps

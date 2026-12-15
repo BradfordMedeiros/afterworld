@@ -1,5 +1,6 @@
 #include "./util.h"
 #include "../../../resources/paths.h"
+#include "../../../gameworld/achievement.h"
 #include "../copilot/copilot_console.h"
 
 extern CustomApiBindings* gameapi;
@@ -11,6 +12,7 @@ extern GameTypes gametypeSystem;
 extern GlobalState global;
 extern std::unordered_map<objid, HitPoints> hitpoints;
 extern std::unordered_map<objid, Inventory> scopenameToInventory;
+extern std::vector<Achievement> achievements;
 
 
 void goToLevel(std::string levelShortName, std::optional<std::any> hint, bool forceReload);
@@ -136,7 +138,6 @@ void renderConsole(bool includePanel){
     ImGui::End();
   }
 }
-
 
 ///////////
 
@@ -455,8 +456,6 @@ void renderInventory(bool includePanel){
     ImGui::End();
   }
 }
-
-
 
 bool keyIsDown(int key);
 bool leftMouseDown();
@@ -1109,8 +1108,6 @@ void renderTerminal(bool includePanel){
   }
 }
 
-
-
 void renderNavigation(bool includePanel, std::function<void()> backFn){
   if (includePanel){
     ImGui::Begin("Navigation");
@@ -1143,7 +1140,6 @@ void renderNavigation(bool includePanel, std::function<void()> backFn){
     ImGui::End();
   }  
 }
-
 
 void renderLevelPanel(bool includePanel){
   if (includePanel){
@@ -1421,3 +1417,32 @@ void renderTriggerPanel(bool includePanel){
     ImGui::End();
   }   
 }
+
+void renderAchievementsPanel(bool includePanel) {
+  if (includePanel) {
+    ImGui::Begin("Achievements");
+  }
+
+  for (const auto& achievement : achievements) {
+    const bool unlocked = achievement.status == ACHIEVEMENT_UNLOCKED;
+    const auto color = unlocked ? ImVec4(0.35f, 1.f, 0.35f, 1.f) : ImVec4(0.65f, 0.65f, 0.65f, 1.f);
+
+    ImGui::Text("%s", achievement.name.c_str());
+    ImGui::SameLine();
+    ImGui::TextColored(color, "%s", unlocked ? "Unlocked" : "Locked");
+    ImGui::SameLine();
+    const auto buttonId = (unlocked ? "Relock##" : "Unlock##") + achievement.name;
+    if (ImGui::Button(buttonId.c_str())) {
+      if (unlocked) {
+        relockAchievement(achievement.name);
+      } else {
+        unlockAchievement(achievement.name);
+      }
+    }
+  }
+
+  if (includePanel) {
+    ImGui::End();
+  }
+}
+

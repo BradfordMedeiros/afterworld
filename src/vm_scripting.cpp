@@ -296,6 +296,28 @@ std::uint64_t afterworldDispatchVmSyscalls(
     const auto count = modengine::cvm::detail::readInt32(arguments[2]);
     return tryUpdateItemCount(inventory, item, count) ? 1 : 0;
   }
+  case 0x1019: {
+    const auto name = modengine::cvm::detail::readString(guest, arguments[0]);
+    const auto status = arguments[1];
+    QuestStatus questStatus;
+    switch (status) {
+    case 0:
+      questStatus = QUEST_INACTIVE;
+      break;
+    case 1:
+      questStatus = QUEST_ACTIVE;
+      break;
+    case 2:
+      questStatus = QUEST_COMPLETED;
+      break;
+    case 3:
+      questStatus = QUEST_FAILED;
+      break;
+    default:
+      throw std::runtime_error("invalid quest status");
+    }
+    return setQuestStatus(name, questStatus);
+  }
   default:
     throw std::runtime_error("afterworldDispatchVmSyscalls unknown engine API function");
   }

@@ -20,6 +20,7 @@ void renderAnimations(bool includePanel);
 void renderGameType(bool includePanel);
 void renderHitpoints(bool includePanel);
 void renderInventory(bool includePanel);
+void renderAchievementsPanel(bool includePanel);
 
 void drawInputVisualization();
 

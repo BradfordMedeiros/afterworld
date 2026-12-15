@@ -41,11 +41,11 @@ int main(void){
 		if (isEPressed){
 		  	mod_texture_hit hit;
   			game_getLookAtTextureHit(&hit);
-  			if (hit.present) {
+  			if (hit.present && hit.objectId == owner.value) {
   			  mod_setObjectAttr(owner.value, &attribute);
 
   			  char printMessageBuffer[128] = "";
-			  snprintf(printMessageBuffer, sizeof(printMessageBuffer), "button pressed: %s\n", buffer);
+			  snprintf(printMessageBuffer, sizeof(printMessageBuffer), "demo quest button pressed: %s\n", buffer);
 
   			  modprint(printMessageBuffer);
   			  mod_publishEvent(buffer);

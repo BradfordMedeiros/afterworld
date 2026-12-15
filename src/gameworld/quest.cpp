@@ -96,8 +96,7 @@ bool startQuest(std::string name) {
   }
 
   if (quest.value()->script.empty()) {
-    quest.value()->status = QUEST_ACTIVE;
-    return true;
+    return setQuestStatus(definition.value().name, QUEST_ACTIVE);
   }
 
   if (!fileExistsFromPackage(quest.value()->script)) {
@@ -117,8 +116,7 @@ bool startQuest(std::string name) {
     return false;
   }
 
-  quest.value()->status = QUEST_ACTIVE;
-  return true;
+  return setQuestStatus(definition.value().name, QUEST_ACTIVE);
 }
 
 bool setQuestStatus(std::string name, QuestStatus status) {
@@ -127,5 +125,8 @@ bool setQuestStatus(std::string name, QuestStatus status) {
     return false;
   }
   quest.value()->status = status;
+  if (status == QUEST_COMPLETED){
+    achievement::onQuestComplete(name);
+  }
   return true;
 }

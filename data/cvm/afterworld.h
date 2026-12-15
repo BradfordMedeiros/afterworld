@@ -18,6 +18,11 @@ typedef struct {
   mod_optional_uint shader;
 } mod_texture_rect_options;
 
+#define GAME_QUEST_INACTIVE 0
+#define GAME_QUEST_ACTIVE 1
+#define GAME_QUEST_COMPLETED 2
+#define GAME_QUEST_FAILED 3
+
 static unsigned long mod_floatBits(float value) {
   union {
     float value;
@@ -217,6 +222,14 @@ static int game_setInventoryItemCount(int inventory, const char *item, int count
                            (unsigned long)item,
                            (unsigned long)(unsigned int)count};
   return (int)mod_api_call(0x1018, args);
+}
+
+static int game_setQuestStatus(const char *name, int status) {
+  unsigned long args[6] = {
+      (unsigned long)name,
+      (unsigned long)(unsigned int)status,
+  };
+  return (int)mod_api_call(0x1019, args);
 }
 
 ////////// Extra convenience utilties

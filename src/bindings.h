@@ -37,6 +37,7 @@
 #include "./vector_gfx.h"
 #include "./gameworld/progress.h"
 #include "./gameworld/quest.h"
+#include "./gameworld/achievement.h"
 #include "./options.h"
 #include "./compile.h"
 #include "./arcade/arcade.h"

@@ -3,7 +3,7 @@
 
 int main(void) {
 
-	modprint("demo quest: started\n");
+	modprint("demo quest: test quest started\n");
 
 	const char* values[] = {
 		"one",
@@ -12,18 +12,15 @@ int main(void) {
 	};	
 	int numStrings = 3;
 
+
 	mod_waitForEvent("testbuttonevent");
-	modprint("button door was opened\n");
+	modprint("demo quest: button door was opened\n");
 
-	while(1){
+	modprint("demo quest: sleeping script\n");
+	mod_sleep_script("testbuttonevent2");
 
-		for (int i = 0; i < numStrings; i++){
-			mod_alert(values[i]);
-			mod_waitForSeconds(1, 1);
-		}
+	modprint("demo quest: script woke up\n");
 
 
-
-	}
 	return 0;
 }

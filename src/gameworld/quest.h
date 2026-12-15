@@ -4,6 +4,7 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include "./achievement.h"
 
 enum QuestStatus {
   QUEST_INACTIVE,

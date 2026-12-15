@@ -28,7 +28,7 @@ int main(void){
 
 
 	while(1){
-
+		mod_yield();
 	}
 	return;
 }
