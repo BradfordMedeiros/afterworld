@@ -937,6 +937,11 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     achievements = loadAchievements();
 
     auto args = gameapi -> getArgs();
+    auto exportAchievements = args.find("export-achievements");
+    if (exportAchievements != args.end()){
+      exit(exportSteamAchievementData(exportAchievements->second) ? 0 : 1);
+    }
+
     if (args.find("dragselect") != args.end()){
       dragSelect = args.at("dragselect");
       modlog("bindings", std::string("drag select value: ") + dragSelect.value());

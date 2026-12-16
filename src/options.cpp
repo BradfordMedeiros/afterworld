@@ -138,6 +138,11 @@ std::vector<GameOption> gameOptions {
     .description = "Arcade Mode for Ball Game",
     .option = BoolOption{},
   },
+  GameOption {
+    .arg = "export-achievements",
+    .description = "export Steam achievement data to a directory",
+    .option = StrOption{},
+  },
 
 };
 

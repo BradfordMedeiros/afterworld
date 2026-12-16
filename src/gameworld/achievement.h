@@ -12,11 +12,14 @@ enum AchievementStatus {
 
 struct Achievement {
   std::string name;
+  std::string displayName;
+  std::string description;
   std::string script;
   AchievementStatus status = ACHIEVEMENT_LOCKED;
 };
 
 std::vector<Achievement> loadAchievements();
+bool exportSteamAchievementData(std::string outputDirectory);
 bool unlockAchievement(std::string name);
 bool relockAchievement(std::string name);
 
