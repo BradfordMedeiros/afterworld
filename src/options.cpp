@@ -139,8 +139,8 @@ std::vector<GameOption> gameOptions {
     .option = BoolOption{},
   },
   GameOption {
-    .arg = "export-achievements",
-    .description = "export Steam achievement data to a directory",
+    .arg = "export-steam",
+    .description = "export Steam achievement and rich presence data to a directory",
     .option = StrOption{},
   },
 

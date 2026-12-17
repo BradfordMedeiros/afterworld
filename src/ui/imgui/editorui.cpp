@@ -379,6 +379,9 @@ void initImGuiGameUi(){
       registerWidget("Achievements", "system", [](bool includePanel, std::optional<objid> objectToDetail, std::optional<objid> sceneId) -> void {
           renderAchievementsPanel(includePanel);
       });
+      registerWidget("Rich Presence", "system", [](bool includePanel, std::optional<objid> objectToDetail, std::optional<objid> sceneId) -> void {
+          renderRichPresencePanel(includePanel);
+      });
     }
 
     // Fps

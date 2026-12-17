@@ -937,9 +937,11 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     achievements = loadAchievements();
 
     auto args = gameapi -> getArgs();
-    auto exportAchievements = args.find("export-achievements");
-    if (exportAchievements != args.end()){
-      exit(exportSteamAchievementData(exportAchievements->second) ? 0 : 1);
+    auto exportSteam = args.find("export-steam");
+    if (exportSteam != args.end()){
+      const bool exportedAchievements = exportSteamAchievementData(exportSteam->second);
+      const bool exportedPresence = exportSteamPresenceData(exportSteam->second);
+      exit(exportedAchievements && exportedPresence ? 0 : 1);
     }
 
     if (args.find("dragselect") != args.end()){

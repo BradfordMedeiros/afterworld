@@ -1,6 +1,7 @@
 #include "./util.h"
 #include "../../../resources/paths.h"
 #include "../../../gameworld/achievement.h"
+#include "../../../gameworld/presence.h"
 #include "../copilot/copilot_console.h"
 
 extern CustomApiBindings* gameapi;
@@ -1445,4 +1446,80 @@ void renderAchievementsPanel(bool includePanel) {
     ImGui::End();
   }
 }
+
+void renderRichPresencePanel(bool includePanel) {
+    static std::size_t selectedIndex = 0;
+    static std::string selectedToken;
+    static std::vector<PresenceValue> values;
+    static std::string result;
+
+    if (includePanel) {
+      ImGui::Begin("Rich Presence");
+    }
+
+    auto templates = listRichPresenceTemplates();
+    if (templates.empty()) {
+      ImGui::Text("No rich presence templates configured");
+      if (includePanel) {
+        ImGui::End();
+      }
+      return;
+    }
+
+    if (selectedIndex >= templates.size()) {
+      selectedIndex = 0;
+    }
+
+    if (selectedToken != templates.at(selectedIndex).token) {
+      selectedToken = templates.at(selectedIndex).token;
+      values.clear();
+      for (auto& key : templates.at(selectedIndex).keys) {
+        values.push_back(PresenceValue{key, ""});
+      }
+      result.clear();
+    }
+
+    auto selectedIndexBeforeCombo = selectedIndex;
+    if (ImGui::BeginCombo("Presence", templates.at(selectedIndex).token.c_str())) {
+      for (std::size_t i = 0; i < templates.size(); i++) {
+        bool selected = i == selectedIndex;
+        if (ImGui::Selectable(templates.at(i).token.c_str(), selected)) {
+          selectedIndex = i;
+        }
+        if (selected) {
+          ImGui::SetItemDefaultFocus();
+        }
+      }
+      ImGui::EndCombo();
+    }
+
+    if (selectedIndex != selectedIndexBeforeCombo) {
+      selectedToken.clear();
+    }
+
+    ImGui::Text("%s", templates.at(selectedIndex).english.c_str());
+    for (auto& value : values) {
+      ImGui::InputText(value.key.c_str(), &value.value);
+    }
+
+    if (ImGui::Button("Update Presence")) {
+      if (setPresence(templates.at(selectedIndex).token, values)) {
+        result = "Presence updated";
+      } else {
+        result = "Presence update failed";
+      }
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Clear Presence")) {
+      result = clearPresence() ? "Presence cleared" : "Presence clear failed";
+    }
+
+    if (!result.empty()) {
+      ImGui::Text("%s", result.c_str());
+    }
+
+    if (includePanel) {
+      ImGui::End();
+    }
+  }
 
