@@ -67,7 +67,7 @@ std::optional<Achievement> parseAchievement(std::string filepath) {
   return achievement;
 }
 
-std::vector<Achievement> loadAchievements() {
+std::vector<Achievement> loadAchievements(bool loadStatus) {
   std::vector<Achievement> loadedAchievements;
   auto achievementFiles = listFilesWithExtensionsFromPackage(paths::ACHIEVEMENT_CONFIG_DIRECTORY, {"json"});
 
@@ -82,9 +82,11 @@ std::vector<Achievement> loadAchievements() {
     }
   }
 
-  for (auto& achievement : loadedAchievements) {
-    if (getSaveBoolValue("achievements", achievement.name, false)) {
-      achievement.status = ACHIEVEMENT_UNLOCKED;
+  if (loadStatus){
+    for (auto& achievement : loadedAchievements) {
+      if (getSaveBoolValue("achievements", achievement.name, false)) {
+        achievement.status = ACHIEVEMENT_UNLOCKED;
+      }
     }
   }
 

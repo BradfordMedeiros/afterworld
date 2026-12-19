@@ -138,12 +138,6 @@ std::vector<GameOption> gameOptions {
     .description = "Arcade Mode for Ball Game",
     .option = BoolOption{},
   },
-  GameOption {
-    .arg = "export-steam",
-    .description = "export Steam achievement and rich presence data to a directory",
-    .option = StrOption{},
-  },
-
 };
 
 std::unordered_map<std::string, std::string>& getArgData(){

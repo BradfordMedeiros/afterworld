@@ -888,18 +888,19 @@ void changeUiMode(UiMode newUiMode){
 
 
 
+void exportSteamConfig(std::string exportPath){
+     achievements = loadAchievements(false);
+     bool exportedAchievements = exportSteamAchievementData(exportPath);
+     bool exportedPresence = exportSteamPresenceData(exportPath);
+     exit(exportedAchievements && exportedPresence ? 0 : 1);
+}
+
 
 CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
   auto binding = createCScriptBinding(name, api);
   if (getArgEnabled("help")){
     printGameOptionsHelp();
     exit(0);
-  }
-  if (hasOption("export-steam")){
-     auto exportPath = getArgOption("export-steam");
-     bool exportedAchievements = exportSteamAchievementData(exportPath);
-     bool exportedPresence = exportSteamPresenceData(exportPath);
-     exit(exportedAchievements && exportedPresence ? 0 : 1);
   }
 
   binding.create = [](std::string scriptname, objid id, objid sceneId, bool isServer, bool isFreeScript) -> void* {
@@ -940,7 +941,7 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
 
     levelProgresses = loadLevelProgress();
     quests = loadQuests();
-    achievements = loadAchievements();
+    achievements = loadAchievements(true);
 
     auto args = gameapi -> getArgs();
 

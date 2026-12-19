@@ -54,5 +54,6 @@ std::optional<GameMode> getManagedSceneGameMode();
 void goToLevel(std::string levelShortName);
 
 AdditionalVmSysCalls getAdditionalVmSysCalls();
+void exportSteamConfig(std::string exportPath);
 
 #endif
