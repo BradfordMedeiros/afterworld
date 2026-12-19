@@ -79,7 +79,6 @@ DebugMenu createMenu(){
 	return menu;
 }
 
-DebugMenu menu = createMenu();
 
 
 std::vector<int> menuPath {
@@ -87,6 +86,8 @@ std::vector<int> menuPath {
 };
 
 DebugMenu& getDebugMenu(){
+	static DebugMenu menu = createMenu();
+
 	auto currMenu = &menu.submenu.at(menuPath.at(0));
 	for (int i = 1; i < menuPath.size(); i++){
 		currMenu = &currMenu -> submenu.at(menuPath.at(i));
