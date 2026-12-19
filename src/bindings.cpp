@@ -895,6 +895,12 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     printGameOptionsHelp();
     exit(0);
   }
+  if (hasOption("export-steam")){
+     auto exportPath = getArgOption("export-steam");
+     bool exportedAchievements = exportSteamAchievementData(exportPath);
+     bool exportedPresence = exportSteamPresenceData(exportPath);
+     exit(exportedAchievements && exportedPresence ? 0 : 1);
+  }
 
   binding.create = [](std::string scriptname, objid id, objid sceneId, bool isServer, bool isFreeScript) -> void* {
     weapons = createWeapons();
@@ -937,12 +943,6 @@ CScriptBinding afterworldMainBinding(CustomApiBindings& api, const char* name){
     achievements = loadAchievements();
 
     auto args = gameapi -> getArgs();
-    auto exportSteam = args.find("export-steam");
-    if (exportSteam != args.end()){
-      const bool exportedAchievements = exportSteamAchievementData(exportSteam->second);
-      const bool exportedPresence = exportSteamPresenceData(exportSteam->second);
-      exit(exportedAchievements && exportedPresence ? 0 : 1);
-    }
 
     if (args.find("dragselect") != args.end()){
       dragSelect = args.at("dragselect");
