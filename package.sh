@@ -19,3 +19,4 @@ cp ./run.sh ./build/afterworld
 #strip ./build/ModEngine/build/modengine
 cp ./build-run.sh ./build/run.sh
 
+(cd ../ModEngine && ./build/modengine --export-steam ../afterworld/build/steam/)
