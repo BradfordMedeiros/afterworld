@@ -4,6 +4,8 @@
 #include <sys/mman.h>
 #include <atomic>
 
+std::vector<std::string> listFilesWithExtensionsFromPackage(std::string folder, std::vector<std::string> extensions);
+
 inline const char* fifo = "/home/brad/gamedev/mosttrusted/afterworld/arcade/leds/emulator/hw-command-request";
 inline const char* gamesDir = "/home/brad/gamedev/mosttrusted/afterworld/arcade/leds/emulator/games";
 
@@ -212,7 +214,7 @@ inline std::optional<TmrwGame> parseGameFile(std::string filepath){
 }
 inline std::vector<TmrwGame> listTmrwGames(){
     std::vector<TmrwGame> games;
-    auto allFiles = listFilesWithExtensions(gamesDir, { "tmrw" });
+    auto allFiles = listFilesWithExtensionsFromPackage(gamesDir, { "tmrw" });
     for (auto & file : allFiles){
         auto game = parseGameFile(file);
         if (game.has_value()){
