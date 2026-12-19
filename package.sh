@@ -20,3 +20,8 @@ cp ./run.sh ./build/afterworld
 cp ./build-run.sh ./build/run.sh
 
 (cd ../ModEngine && ./build/modengine --export-steam ../afterworld/build/steam/)
+
+echo -n "" >  ../afterworld/build/source-commits.txt
+echo "ModEngine: $(git -C ../ModEngine rev-parse HEAD)" >> ../afterworld/build/source-commits.txt
+echo "afterworld: $(git -C . rev-parse HEAD)" >> ../afterworld/build/source-commits.txt
+echo "gameresources: $(git -C ../gameresources rev-parse HEAD)" >> ../afterworld/build/source-commits.txt
