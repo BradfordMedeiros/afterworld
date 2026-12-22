@@ -30,10 +30,12 @@ entity_vertical_bound_point_20:position:-0.8 -185 0.8
 [playerspawn_0:scene:../afterworld/scenes/prefabs/ball/playerspawn.rawscene
 [playerspawn_0:position:24.3718 -10.6012 12.956
 !light:globallight:true
+!light:type:directional
+
 !light:spin:0.02
 !light:angle:-10
 !light:rotation:0.992574 -0.00671588 -0.121455 0.426828
-!light:position:0 50 0
+!light:position:0 100 0
 texture1:texture:../gameresources/build/textures/ballgame/dash.png
 [prefab-instance-1676405286:scene:../afterworld/scenes/prefabs/enemy/player-cheap.rawscene
 [prefab-instance-1676405286:position:24.3718 -10.6012 12.956

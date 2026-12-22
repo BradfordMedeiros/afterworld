@@ -1,6 +1,6 @@
 
 
-maincamera:mesh:../gameresources/build/characters/plaguerobot.gltf
+maincamera:mesh:../gameresources/build/meshy/demon.gltf
 
 #maincamera:mesh:./build/build.modelb
 

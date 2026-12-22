@@ -57,7 +57,7 @@
     },
     "fonts": {
         "default-medium": {
-            "file": "./res/fonts/bloodcrow.ttf",
+            "file": "./res/fonts/Walby-Regular.ttf",
             "size": 32.0
         },
         "default-header": {

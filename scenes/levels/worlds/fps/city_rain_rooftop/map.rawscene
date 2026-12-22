@@ -1,9 +1,17 @@
 # Generated scene 
 mesh-474732043:mesh:../gameresources/build/uncategorized/whiteboard.gltf
-mesh-474732043:vmscript:../afterworld/data/cvm/util/whiteboard.c
+#mesh-474732043:vmscript:../afterworld/data/cvm/util/whiteboard.c
 mesh-474732043:physics:enabled
 mesh-474732043:scale:0.6666 0.6666 0.6666
 mesh-474732043:position:12.2765 56.8637 -20.6919
+
+mmesh-474732043:mesh:../gameresources/build/uncategorized/whiteboard.gltf
+mmesh-474732043:vmscript:../afterworld/data/cvm/util/whiteboard.c
+mmesh-474732043:physics:enabled
+mmesh-474732043:scale:0.6666 0.6666 0.6666
+mmesh-474732043:position:15.2765 56.8637 -20.6919
+
+
 [prefab-instance-332215282:scene:../afterworld/scenes/prefabs/enemy/player.rawscene
 [prefab-instance-332215282:position:0 100 0
 cached-model260547132:disabled:true
@@ -95,10 +103,24 @@ cached-model2079656079:position:10000 -10000 10000
 cached-model1125882488:disabled:true
 cached-model1125882488:mesh:../gameresources/weapons/railgun.obj
 cached-model1125882488:position:10000 -10000 10000
+
 mesh-731493045:stopbutton:true
 mesh-731493045:mesh:../gameresources/build/meshy/button_stop.gltf
 mesh-731493045:rotation:8.74228e-08 0 1 0
 mesh-731493045:position:-10.3982 56.7616 -0.0862
+mesh-731493045:vmscript:../afterworld/data/cvm/util/button.c
+mesh-731493045:buttonevent:testbuttonevent
+
+mesh-7314930452:stopbutton:true
+mesh-7314930452:mesh:../gameresources/build/meshy/button_stop.gltf
+mesh-7314930452:rotation:8.74228e-08 0 1 0
+mesh-7314930452:position:-8.3982 56.7616 -0.0862
+mesh-7314930452:vmscript:../afterworld/data/cvm/util/button.c
+mesh-7314930452:buttonevent:testbuttonevent2
+
+
+#waypoint:vmscript:../afterworld/data/cvm/util/waypoint_demo.c
+
 cached-model1459864099:disabled:true
 cached-model1459864099:mesh:../gameresources/build/weapons/scrapgun.gltf
 cached-model1459864099:position:10000 -10000 10000
@@ -152,7 +174,7 @@ cached-model1294104099:position:10000 -10000 10000
 playerspawn:playerspawn:true
 playerspawn:position:0 100 0
 mesh-62046767:mesh:../gameresources/build/meshy/hvac.gltf
-mesh-62046767:vmscript:../afterworld/data/cvm/util/door.c
+#mesh-62046767:vmscript:../afterworld/data/cvm/util/door.c
 mesh-62046767:physics_shape:shape_box
 mesh-62046767:physics:enabled
 mesh-62046767:scale:11.88 12.8 1
